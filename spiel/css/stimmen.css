@@ -1,0 +1,9 @@
+/* Untertitel der Rufe und Knopf „Anhören“ im Auftragsbrief */
+.untertitel { position: absolute; left: 50%; bottom: calc(var(--pult) + 3.25rem); transform: translateX(-50%); margin: 0; max-width: 34rem; padding: .25rem .75rem .3125rem; font-size: 1rem; line-height: 1.25; text-align: center; text-wrap: balance; color: var(--pergament-hell); background: rgba(29, 20, 13, .78); border-radius: .1875rem; pointer-events: none !important; transition: opacity .2s; }
+.untertitel b { font-weight: 700; color: var(--gold-hell); }
+.untertitel.weg { opacity: 0; }
+.mm-anhoeren { float: right; margin: 0 0 .5rem .75rem; }
+.voice-line { float: right; width: 1.875rem; height: 1.875rem; margin: 0 .1875rem .125rem .625rem; color: var(--zinnober-dunkel); border: 1px solid currentColor; border-radius: 50%; background: #fff4d540; }
+.voice-line::before { content: ''; display: block; width: .75rem; height: .8125rem; margin: auto; background: currentColor; clip-path: polygon(16% 0, 100% 50%, 16% 100%); }
+.voice-line:hover, .voice-line[aria-pressed=true] { color: var(--pergament-hell); border-color: var(--zinnober-dunkel); background: var(--zinnober-dunkel); }
+.voice-line[aria-pressed=true]::before { clip-path: inset(8%); }

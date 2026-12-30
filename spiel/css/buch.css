@@ -1,0 +1,46 @@
+/* Bücher der Marienburg-Kampagne: Tagebuch und Schlussabrechnung. Vorbild ist ein Rechnungsbuch auf Papier um 1400: Büttenton, braune Tinte, ein roter Randstrich, keine Zierrahmen. */
+.bk { --papier: #ddd3ba; --tinte-b: #33271d; --leise-b: #6d5c45; --rot-b: #8e2f25; position: relative; width: min(78rem, 96vw); padding: .75rem .875rem .625rem; color: var(--tinte-b); background: #2f241b; border-radius: .25rem; box-shadow: 0 1.25rem 3rem rgba(8, 5, 3, .65), inset 0 0 0 1px #1a130d, inset 0 0 0 .1875rem #46362a; --text: var(--tinte-b); --text-leise: var(--leise-b); }
+.bk-d { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: min(37rem, calc(100vh - 11rem)); }
+.bk-s { position: relative; min-width: 0; min-height: 0; background: var(--papier); overflow: hidden; }
+/* Papier: feine Schöpflinien, zum Falz hin dunkler, Rand ungleich vergilbt */
+.bk-s::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(90, 68, 40, .035) 0 1px, transparent 1px .25rem), radial-gradient(120% 90% at 15% 10%, transparent 55%, rgba(120, 86, 44, .16)); }
+.bk-li { border-radius: .1875rem 0 0 .1875rem; } .bk-re { border-radius: 0 .1875rem .1875rem 0; }
+.bk-li::after, .bk-re::after { content: ''; position: absolute; top: 0; bottom: 0; width: 3.5rem; pointer-events: none; } .bk-li::after { right: 0; background: linear-gradient(90deg, transparent, rgba(50, 34, 16, .3)); } .bk-re::after { left: 0; background: linear-gradient(270deg, transparent, rgba(50, 34, 16, .26)); }
+.bk-in { position: relative; height: 100%; padding: 1.5rem 2.5rem 1.25rem 3.75rem; display: flex; flex-direction: column; } .bk-re .bk-in { padding: 1.5rem 2.25rem 1.25rem 4rem; } .bk-in > * { flex: none; }
+.bk-in.rollen { overflow-y: auto; scrollbar-color: rgba(90, 68, 40, .5) transparent; }
+/* roter Randstrich wie im Rechnungsbuch */
+.bk-li::before { border-left: 0; } .bk-s > .bk-in { background: linear-gradient(90deg, transparent 2.6875rem, rgba(142, 47, 37, .42) 2.6875rem 2.75rem, transparent 2.75rem) local; }
+.bk-k { display: flex; justify-content: space-between; gap: 1rem; min-height: 1.375rem; margin-bottom: .875rem; font-size: .9375rem; font-weight: 700; color: var(--leise-b); }
+.bk h2 { font-size: 2rem; margin-bottom: 1rem; } .bk h3 { font: 700 1.0625rem/1.3 var(--schrift); margin: .75rem 0 .25rem; }
+.bk-t { font-size: 1.25rem; line-height: 1.46; margin: 0 0 1rem; text-wrap: pretty; } .bk-du { font-size: 1.1875rem; }
+.bk-q { display: flex; align-items: flex-start; gap: .875rem; margin-top: auto; padding-top: .75rem; font-size: .9375rem; line-height: 1.35; } .bk-q .leise { padding-top: .25rem; }
+.sg { flex: none; display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1rem; white-space: nowrap; } .sg-b { display: block; width: 1.875rem; height: 1.875rem; } .sg-b svg { display: block; width: 100%; height: 100%; }
+.bk-kost { margin: .625rem 0 0; padding-top: .5rem; border-top: 1px solid rgba(90, 68, 40, .3); font-size: .9375rem; color: var(--leise-b); }
+.bk-l { display: grid; gap: .3125rem; margin-bottom: .875rem; } .bk-p { display: flex; align-items: baseline; gap: .375rem; font-size: 1.0625rem; } .bk-p > i { flex: 1; border-bottom: .09375rem dotted rgba(90, 68, 40, .55); transform: translateY(-.25rem); } .bk-p > b { font-weight: 700; text-align: right; }
+.bk-g { font-size: 1rem; line-height: 1.4; color: var(--leise-b); margin: 0 0 .75rem; } .bk-g b { color: var(--tinte-b); }
+.bk-tun { margin-top: auto; padding-top: .75rem; border-top: 1px solid rgba(90, 68, 40, .3); display: grid; gap: .625rem; justify-items: start; } .bk-r { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .875rem; } .bk-r .wahl { background: rgba(74, 52, 28, .2); }
+.bk-f { display: flex; align-items: center; gap: .5rem; margin-top: .625rem; color: var(--pergament); --text: var(--pergament); --text-leise: #bba888; } .bk-nach .mk { transform: scaleX(-1); }
+.bk-leiste { flex: 1; min-width: 0; display: flex; gap: 1px; padding-top: 1rem; } .bk-leiste button { position: relative; flex: 1; min-width: 0; height: 1.625rem; font-size: .75rem; font-variant-numeric: tabular-nums; color: #cbbd9f; background: rgba(236, 223, 196, .09); }
+.bk-leiste button.so { background: rgba(236, 223, 196, .2); } .bk-leiste button:hover:not(:disabled) { background: rgba(236, 223, 196, .32); } .bk-leiste button:disabled { opacity: .34; cursor: default; } .bk-leiste button[aria-current] { background: var(--papier, #ddd3ba); color: #33271d; font-weight: 700; }
+.bk-leiste [data-m]::before { content: attr(data-m); position: absolute; left: 0; top: -1.125rem; font-size: .8125rem; font-weight: 700; color: #cbbd9f; }
+/* Schlussabrechnung */
+.bk-reiter { margin: 0 0 .5rem; } .bk-item { list-style: none; margin: 0; padding: 0; display: grid; gap: .3125rem; } .bk-item li { font-size: 1.125rem; line-height: 1.3; padding-left: 1.25rem; text-indent: -1.25rem; } .bk-sum { margin: .875rem 0 .25rem; padding-top: .625rem; border-top: .125rem solid rgba(51, 39, 29, .75); font-size: 1.25rem; font-weight: 700; } .bk-wer { font-size: .9375rem; margin-top: .375rem; }
+.bk-namen { font-size: 1.0625rem; line-height: 1.5; } .bk-quellen { margin: 0; padding-left: 1rem; font-size: .8125rem; line-height: 1.35; color: var(--leise-b); }
+.bk-st { display: grid; grid-template-columns: 8.75rem minmax(0, 1fr); gap: .75rem; margin-bottom: .75rem; } .bk-st p { margin: 0; font-size: 1.0625rem; line-height: 1.36; } .bk-st p .leise { font-size: .875rem; } .sg-k { font-size: .9375rem; align-self: start; } .sg-k .sg-b { width: 1.5rem; height: 1.5rem; }
+/* The opening and the live goals scroll independently in short windows. */
+.bu-i .bu-d:has(.au-opening) { min-height: 0; }
+/* Keep advice at the foot of the page, but let it scroll with the goals when space runs out. */
+.au-tasks { display: flex; flex-direction: column; }
+.au-tasks > * { flex: none; }
+.au-tasks > .au-t { margin-top: auto; }
+.au-opening q { quotes: "»" "«"; }
+/* Nachwort */
+.nw { display: grid; gap: .625rem; } .nw-z { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: center; } .nw-z p { margin: 0; line-height: 1.36; font-size: 1.0625rem; } .nw-b { width: auto; }
+.hf-u .nw { margin: .125rem 0 .75rem; grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); gap: .625rem 1.75rem; }
+.kopf.kal .zeit { cursor: pointer; }
+/* Inhaltsverzeichnis im Menü */
+.mm-buchplatz { position: absolute; left: 1.75rem; right: 31.25rem; top: 1rem; bottom: 1rem; display: grid; place-items: center; } .bk-inhalt { width: min(78rem, 100%); } .bk-inhalt .bk-d { height: min(44rem, calc(100vh - 13rem)); }
+.bk-inhalt .bk-in, .bk-inhalt .bk-re .bk-in { padding: 1.25rem 1.5rem 1rem 3.5rem; } .bk-inhalt h2 { font-size: 1.75rem; margin: 0 0 .5rem; } .bk-inhalt h3 { margin: .875rem 0 .25rem; color: var(--rot-b); }
+.bk-kap { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .625rem; align-items: baseline; width: 100%; padding: .4375rem .625rem; text-align: left; color: var(--tinte-b); background: none; border: 0; border-bottom: 1px solid rgba(90, 68, 40, .22); cursor: pointer; }
+.bk-kap b { text-align: right; } .bk-kap strong { display: block; font-size: 1.1875rem; line-height: 1.2; } .bk-kap small { display: block; font-size: .9375rem; color: var(--leise-b); } .bk-kap em { font-size: .875rem; color: var(--leise-b); }
+.bk-kap.leer strong { font-weight: 500; color: var(--leise-b); } .bk-kap:hover { background: rgba(142, 47, 37, .08); } .bk-kap.an { background: rgba(142, 47, 37, .15); } .bk-kap:focus-visible { outline: 2px solid var(--rot-b); outline-offset: -2px; }

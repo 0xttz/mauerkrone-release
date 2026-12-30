@@ -1,0 +1,8 @@
+/* Die Ziffern auf der Landkarte bleiben lesbar. Nur vollbrachte Aufträge
+   tragen neben dem roten Wachs eine kleine goldene Raute. */
+.mm-station.fertig .mm-marke::after {
+  content: ''; pointer-events: none; position: absolute; right: 3%; bottom: 1%;
+  width: .56em; height: .56em; transform: rotate(-45deg);
+  background: #f6db85; box-shadow: 0 0 0 .065em #73351a, 0 0 .12em #28170b;
+}
+.mm-station.fertig .mm-marke::before { pointer-events: none; }

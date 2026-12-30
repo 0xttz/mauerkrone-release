@@ -1,0 +1,822 @@
+/* Mauerkrone – Feldschlacht-Menü, Stammheer-Buch & Vorbereitungs-/Pionierleiste im Feld.
+   Ruhiger Pergament-, Eichen- und Messington passend zu css/menu.css und css/base.css. */
+
+.mm-field [hidden] { display: none !important; }
+
+/* ---------- Modus-Reiter oben im Eichen-Kopfbalken ---------- */
+.mm-field-tabs {
+  display: inline-flex;
+  gap: .2rem;
+  padding: .2rem;
+  margin-right: .35rem;
+  border-radius: .25rem;
+  background: rgba(18, 12, 7, .72);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .55), 0 0 0 1px rgba(236, 223, 196, .16);
+}
+.mm-field-tab {
+  padding: .34rem .95rem .38rem;
+  border-radius: .1875rem;
+  font: 600 1.08rem/1.1 var(--schrift-titel);
+  color: #dbc8a6;
+  white-space: nowrap;
+  transition: background-color var(--kurz), color var(--kurz);
+}
+.mm-field-tab:hover { background: rgba(236, 223, 196, .1); color: #fff0d0; }
+.mm-field-tab[aria-selected='true'] {
+  background: #6b2919;
+  color: #fff3da;
+  box-shadow: inset 0 0 0 1px #b68438, inset 0 1px 0 rgba(255, 210, 150, .28);
+}
+.mm-field-heading { display: inline-flex; align-items: center; line-height: 0; }
+.mm-field-heading svg { display: block; width: 2.75rem; height: auto; }
+
+/* ---------- Zweiseitiges Pergamentbuch (sauber innerhalb der Ranken & abseits des Falzes) ---------- */
+.mm-field .mm-buch {
+  inset-inline: max(1.5rem, 50% - 50rem);
+  top: .85rem;
+  bottom: .9rem;
+  padding: 2.65rem 3.35rem 3.15rem 3.1rem;
+  gap: 6.2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+.mm-field .mm-buch.sh-buch {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 2.65rem 3.35rem 3.15rem 3.1rem;
+  gap: 6.2rem;
+}
+.sh-slot { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.sh-slot > .sh-col { flex: 1; min-height: 0; }
+
+/* ---------- Linke Seite: Das Schlachtfeld ---------- */
+.mm-field-land {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 0;
+  text-align: left;
+  justify-items: stretch;
+  container-type: normal;
+}
+.mm-field-land-head {
+  text-align: center;
+  display: grid;
+  gap: .15rem;
+}
+.mm-field-land-head h2 { font-size: 1.95rem; line-height: 1.05; color: var(--zinnober-dunkel); }
+.mm-field-land-tip {
+  font-size: .92rem;
+  line-height: 1.24;
+  color: #5b432b;
+  margin: 0;
+  text-wrap: balance;
+}
+.mm-field .mm-kartenbild {
+  width: min(100%, 14rem);
+  height: auto;
+  aspect-ratio: 1;
+  max-height: 14rem;
+  align-self: center;
+  flex: none;
+}
+.mm-field-site { font-size: .8rem; padding: .1rem .45rem .14rem; }
+
+/* 7 Schlachtfelder als echte Miniaturkarten */
+.mm-field .mm-field-terrain {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .28rem;
+  padding: .2rem;
+}
+.mm-field .mm-field-terrain > button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .36rem;
+  padding: .24rem .3rem;
+  font-size: .82rem;
+  line-height: 1.08;
+  text-align: left;
+  min-height: 2.55rem;
+}
+.mm-field .mm-field-terrain > button > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm-field-terrain .mm-karte {
+  flex: none;
+  width: 2.05rem;
+  height: 2.05rem;
+  border-radius: .12rem;
+  box-shadow: 0 0 0 1px #5a3d20;
+}
+
+/* Wetter, Tageszeit & Pionierphase */
+.mm-field-env {
+  display: grid;
+  gap: .36rem;
+  padding-top: .45rem;
+  border-top: 1px solid rgba(90, 62, 32, .24);
+}
+.mm-field-env-row {
+  display: grid;
+  grid-template-columns: 4.8rem minmax(0, 1fr);
+  gap: .45rem;
+  align-items: center;
+}
+.mm-field-env-label {
+  font-size: .84rem;
+  font-weight: 700;
+  color: #5b432b;
+}
+.mm-field .mm-field-pills { padding: .14rem; gap: .18rem; }
+.mm-field .mm-field-pills > button {
+  font-size: .84rem;
+  min-height: 1.85rem;
+  padding: .1rem .3rem .14rem;
+}
+.mm-field-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .08rem;
+  font-size: .92rem;
+  font-weight: 700;
+  color: #3f2d1b;
+  cursor: pointer;
+}
+.mm-field-toggle small {
+  display: block;
+  font-weight: 400;
+  font-size: .8rem;
+  color: #675038;
+}
+
+/* ---------- Rechte Seite: Dein Heer & Dein Gegner ---------- */
+.mm-field-orders {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: .65rem;
+  min-height: 0;
+}
+.mm-field-sec { display: grid; gap: .34rem; }
+.mm-field-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.mm-field h3 {
+  margin: 0;
+  font: 600 1.42rem/1.05 var(--schrift-titel);
+  color: var(--zinnober-dunkel);
+}
+.mm-field-sec-meta {
+  font-size: .82rem;
+  font-weight: 600;
+  color: #675038;
+}
+
+/* Kompakte Heeresgröße */
+.mm-field .mm-field-size {
+  flex: 0 0 auto;
+  padding: .14rem;
+  gap: .16rem;
+}
+.mm-field .mm-field-size > button {
+  flex: 0 0 auto;
+  min-width: 3.1rem;
+  min-height: 1.95rem;
+  padding: .12rem .48rem .16rem;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eigenes Banner */
+.mm-field .mm-field-banner { padding: .14rem; gap: .18rem; }
+.mm-field .mm-field-banner > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28rem;
+  font-size: .84rem;
+  min-height: 2rem;
+  padding: .12rem .25rem .16rem;
+}
+.mm-field-banner .mm-svg > svg { width: 1.05rem; height: auto; display: block; }
+
+/* Klare Gesamtheer-Karten (3×2) */
+.mm-field .mm-field-archetypes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .22rem;
+  padding: .18rem;
+}
+.mm-field .mm-field-archetypes > button {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  text-align: left;
+  padding: .3rem .48rem .34rem;
+  min-height: 2.65rem;
+  gap: .04rem;
+}
+.mm-field .mm-field-archetypes > button b {
+  font-size: .88rem;
+  line-height: 1.08;
+  color: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.mm-field .mm-field-archetypes > button small {
+  font-size: .74rem;
+  line-height: 1.08;
+  font-weight: 500;
+  opacity: .8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.mm-field-heer-desc {
+  margin: 0;
+  font-size: .86rem;
+  font-style: italic;
+  line-height: 1.22;
+  color: #5a432a;
+}
+
+/* Visuelle Truppen-Leiste mit echten Einheitenbildnissen & Namen */
+.mm-field-troops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.15rem, 1fr));
+  gap: .32rem;
+  padding: .38rem .48rem;
+  border-radius: .2rem;
+  background: rgba(96, 68, 32, .1);
+  box-shadow: inset 0 0 0 1px rgba(102, 70, 34, .22);
+  align-items: start;
+}
+.mm-field-troop {
+  display: grid;
+  justify-items: center;
+  gap: .14rem;
+  text-align: center;
+}
+.mm-field-troop-img {
+  position: relative;
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: .2rem;
+  overflow: hidden;
+  background: #23180f;
+  box-shadow: 0 0 0 1px #5a3d20, 0 1px 2px rgba(24, 14, 6, .3);
+}
+.mm-field-troop-img .mm-svg { display: block; width: 100%; height: 100%; }
+.mm-field-troop-img .mm-svg > svg { width: 100%; height: 100%; display: block; }
+.mm-field-troop .zahl {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  padding: 0 .28rem;
+  min-width: 1.25rem;
+  text-align: center;
+  border-radius: .12rem;
+  font-size: .74rem;
+  line-height: 1.24;
+  background: rgba(20, 12, 6, .9);
+  color: #fff2d2;
+}
+.mm-field-troop small {
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #4f3923;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Gegner: 11 Burgherren (2 Zeilen) + 5 Große Parteien (1 Zeile) ---------- */
+.mm-field-sec-gegner {
+  padding-top: .35rem;
+  border-top: 1px solid rgba(90, 62, 32, .22);
+}
+.mm-field-gegner-wrap {
+  display: grid;
+  gap: .3rem;
+  padding: .24rem;
+  border-radius: .22rem;
+  background: rgba(98, 68, 26, .1);
+  box-shadow: inset 0 0 .15rem rgba(64, 33, 0, .4);
+}
+.mm-field-lords-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .22rem;
+}
+.mm-field-factions-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .24rem;
+  padding-top: .28rem;
+  border-top: 1px dashed rgba(90, 62, 32, .28);
+}
+.mm-field-gegner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .12rem;
+  padding: .18rem .1rem .2rem;
+  border-radius: .18rem;
+  border: 1px solid transparent;
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.08;
+  color: #4a351f;
+  transition: background-color var(--kurz), border-color var(--kurz);
+}
+.mm-field-gegner:hover { background: rgba(154, 83, 32, .12); color: var(--tinte); }
+.mm-field-gegner[aria-checked='true'] {
+  border-color: #935822;
+  background: rgba(236, 197, 118, .58);
+  box-shadow: inset 0 0 .45rem rgba(166, 96, 17, .35);
+  color: #682317;
+}
+.mm-field-gegner-img {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+.mm-field-gegner-img .mm-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 42% 42% 6% 6%;
+  box-shadow: 0 0 0 1px rgba(80, 52, 24, .55);
+}
+.mm-field-gegner-img .mm-svg > svg { width: 100%; height: 100%; display: block; }
+.mm-field-gegner.partei .mm-field-gegner-img { width: 2.6rem; height: 2.6rem; }
+.mm-field-mini-wappen {
+  position: absolute;
+  right: -.38rem;
+  bottom: -.2rem;
+  line-height: 0;
+  filter: drop-shadow(0 1px 1px rgba(18, 10, 4, .6));
+}
+.mm-field-mini-wappen > svg { width: 1.05rem; height: auto; display: block; }
+
+/* Kompakter Gegner-Steckbrief */
+.mm-field-card {
+  display: grid;
+  grid-template-columns: 3.35rem minmax(0, 1fr);
+  gap: .65rem;
+  align-items: center;
+  padding: .45rem .62rem;
+  background: rgba(96, 68, 32, .12);
+  border-radius: .2rem;
+  box-shadow: inset 0 0 0 1px rgba(102, 70, 34, .3);
+}
+.mm-field-card-art {
+  position: relative;
+  width: 3.35rem;
+  height: 3.35rem;
+}
+.mm-field-card-art .mm-svg {
+  display: block;
+  width: 3.35rem;
+  height: 3.35rem;
+  overflow: hidden;
+  border-radius: .18rem;
+  box-shadow: 0 0 0 1px #5a3d20;
+}
+.mm-field-card-art .mm-svg > svg { width: 100%; height: 100%; display: block; }
+.mm-field-card-wappen {
+  position: absolute;
+  right: -.3rem;
+  bottom: -.3rem;
+  line-height: 0;
+  filter: drop-shadow(0 .08rem .12rem rgba(18, 10, 4, .55));
+}
+.mm-field-card-wappen > svg { width: 1.4rem; height: auto; }
+.mm-field-card-body { display: grid; gap: .2rem; min-width: 0; }
+.mm-field-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; }
+.mm-field-card-head b { font: 600 1.18rem/1.05 var(--schrift-titel); color: var(--zinnober-dunkel); }
+.mm-field-stil {
+  font-size: .74rem;
+  font-weight: 700;
+  color: #5b432b;
+  padding: .06rem .35rem .1rem;
+  border-radius: .15rem;
+  background: rgba(132, 96, 44, .16);
+}
+.mm-field-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .22rem;
+}
+.mm-field-chip {
+  font-size: .76rem;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: .1rem .38rem .14rem;
+  border-radius: .15rem;
+}
+.mm-field-chip.gut { background: rgba(63, 107, 34, .14); color: #2f5518; box-shadow: inset 0 0 0 1px rgba(63, 107, 34, .26); }
+.mm-field-chip.schlecht { background: rgba(140, 45, 31, .12); color: #7a2417; box-shadow: inset 0 0 0 1px rgba(140, 45, 31, .22); }
+
+/* ---------- Vorbereitungs- & Pionierleiste im Feld ---------- */
+.fv-wrap { pointer-events: none !important; }
+.fv-oben {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--leiste, 2.875rem) + .35rem);
+  transform: translateX(-50%);
+  z-index: 26;
+  pointer-events: auto;
+  display: grid;
+  justify-items: center;
+  gap: .1rem;
+  padding: .34rem .95rem .38rem;
+  min-width: 24rem;
+  max-width: min(40rem, calc(100vw - 2rem));
+  text-align: center;
+}
+.fv-oben-kopf {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.fv-titel {
+  font: 600 1.28rem/1.05 var(--schrift-titel);
+  color: var(--gold-hell);
+  letter-spacing: .01em;
+}
+.fv-pkt-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .1rem .5rem .14rem;
+  border-radius: .18rem;
+  background: rgba(16, 10, 6, .62);
+  box-shadow: inset 0 0 0 1px rgba(217, 164, 65, .45);
+}
+.fv-pkt-box small { font-size: .78rem; color: var(--text-leise); }
+.fv-punkte { font-size: 1rem; color: var(--gold-hell); }
+.fv-hinweis {
+  margin: 0;
+  font-size: .86rem;
+  color: var(--pergament);
+  opacity: .9;
+}
+
+.fv-leiste {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--pult, 11.25rem) + 3.1rem);
+  transform: translateX(-50%);
+  z-index: 26;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .42rem .68rem;
+  max-width: calc(100vw - 1.5rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fv-gruppe { display: grid; gap: .2rem; }
+.fv-label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--text-leise);
+}
+.fv-werke, .fv-formen {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  flex-wrap: wrap;
+}
+.fv-werk {
+  gap: .3rem;
+  padding-inline: .55rem .45rem;
+  min-height: 2.1rem;
+  font-size: .88rem;
+}
+.fv-kosten {
+  font-style: normal;
+  font-size: .78rem;
+  min-width: 1.15rem;
+  padding: .05rem .25rem;
+  border-radius: .15rem;
+  background: rgba(14, 9, 5, .7);
+  color: var(--gold-hell);
+}
+.fv-form {
+  min-height: 2.1rem;
+  padding-inline: .55rem;
+  font-size: .86rem;
+}
+.fv-horn {
+  min-height: 2.55rem;
+  padding-inline: 1.05rem;
+  font-size: .98rem;
+  align-self: flex-end;
+}
+
+/* ---------- Sonderknöpfe während der laufenden Schlacht ---------- */
+.fv-sonder {
+  position: fixed;
+  right: .75rem;
+  bottom: calc(var(--pult, 11.25rem) + 3.1rem);
+  z-index: 25;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .35rem;
+}
+.fv-sonder-btn {
+  min-height: 2.15rem;
+  padding-inline: .75rem;
+  box-shadow: 0 .2rem .5rem rgba(8, 4, 2, .55), 0 0 0 1px #140d07;
+}
+
+/* ---------- Schlanker Chronik-Streifen statt breiter Buttonleiste ---------- */
+.fv-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .3rem .48rem;
+  border-radius: .28rem;
+  background: rgba(24, 18, 13, .92);
+  box-shadow: 0 0 0 1px #c9a566, inset 0 1px 0 rgba(255, 232, 185, .18), 0 .35rem 1.1rem rgba(0, 0, 0, .55);
+  min-width: 0;
+}
+.fv-pill-btn {
+  min-height: 2.05rem;
+  padding-inline: .62rem;
+  gap: .36rem;
+  font-size: .88rem;
+  background: rgba(236, 221, 190, .1);
+  color: #f4e2c2;
+  box-shadow: inset 0 0 0 1px rgba(201, 165, 102, .42);
+}
+.fv-pill-btn:hover, .fv-pill-btn.an {
+  background: rgba(201, 165, 102, .24);
+  color: #fff5dc;
+}
+.fv-horn {
+  min-height: 2.05rem;
+  padding-inline: .85rem;
+  font-size: .9rem;
+  align-self: center;
+}
+
+/* ---------- Historische militärische Schlachtkarte (Overlay) ---------- */
+.sk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  display: grid;
+  place-items: center;
+  padding: 1.1rem;
+  background: radial-gradient(circle at center, rgba(20, 14, 9, .68), rgba(10, 7, 4, .88));
+  pointer-events: auto;
+}
+.sk-sheet {
+  width: min(84rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .65rem;
+  padding: .85rem 1.05rem 1rem;
+  border-radius: .35rem;
+  background: linear-gradient(180deg, #211811, #17100b);
+  box-shadow: 0 0 0 1px #c9a566, 0 0 0 3px #140d08, inset 0 1px 0 rgba(255, 228, 178, .18), 0 1.2rem 3rem rgba(0, 0, 0, .72);
+  color: #f2e2c6;
+}
+.sk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid rgba(201, 165, 102, .35);
+}
+.sk-head-l { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+.sk-titel {
+  margin: 0;
+  font: 600 1.65rem/1.02 var(--schrift-titel);
+  color: #f5dfb2;
+}
+.sk-sub {
+  font: italic 400 .98rem/1.1 "Hoefler Text", Georgia, serif;
+  color: #d1b98e;
+}
+.sk-body {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr) 17.5rem;
+  gap: .9rem;
+  min-height: 0;
+  align-items: start;
+}
+.sk-col {
+  display: grid;
+  gap: .5rem;
+  align-content: start;
+  max-height: calc(100vh - 7.8rem);
+  overflow-y: auto;
+  padding-right: .2rem;
+}
+.sk-h {
+  margin: 0;
+  font: 600 1.15rem/1.05 var(--schrift-titel);
+  color: #ecd098;
+}
+.sk-h-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.sk-lead, .sk-bm-status {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.3;
+  color: #ccb794;
+}
+.sk-pkt-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .28rem;
+  padding: .1rem .45rem;
+  border-radius: .18rem;
+  background: rgba(201, 165, 102, .16);
+  box-shadow: inset 0 0 0 1px rgba(201, 165, 102, .45);
+}
+.sk-pkt-pill small { font-size: .72rem; color: #ccb794; }
+.sk-punkte { color: #f6d482; font-size: .92rem; }
+
+.sk-form-list, .sk-werk-list { display: grid; gap: .38rem; }
+.sk-form-card, .sk-werk-card {
+  display: grid;
+  align-items: center;
+  gap: .55rem;
+  padding: .42rem .5rem;
+  border-radius: .22rem;
+  text-align: left;
+  background: rgba(235, 218, 184, .06);
+  color: #f0dfbf;
+  box-shadow: inset 0 0 0 1px rgba(201, 165, 102, .26);
+  transition: background-color .14s ease, box-shadow .14s ease;
+}
+.sk-form-card { grid-template-columns: 3rem minmax(0, 1fr); }
+.sk-werk-card { grid-template-columns: 1.5rem minmax(0, 1fr) auto; }
+.sk-form-card:hover:not(:disabled), .sk-werk-card:hover:not(:disabled) {
+  background: rgba(201, 165, 102, .18);
+  box-shadow: inset 0 0 0 1px #c9a566;
+}
+.sk-werk-card.an {
+  background: rgba(139, 44, 28, .55);
+  box-shadow: inset 0 0 0 1px #e7c073;
+}
+.sk-form-card:disabled, .sk-werk-card:disabled { opacity: .45; }
+.sk-form-text, .sk-werk-text { display: grid; gap: .08rem; min-width: 0; }
+.sk-form-text b, .sk-werk-text b { font-size: .9rem; color: #f8ecd2; }
+.sk-form-text small, .sk-werk-text small { font-size: .75rem; line-height: 1.18; color: #c7b28e; }
+.sk-form-svg svg {
+  display: block;
+  width: 3rem;
+  height: 2.1rem;
+  border-radius: .16rem;
+  background: rgba(233, 219, 186, .9);
+  box-shadow: inset 0 0 0 1px rgba(72, 48, 26, .45);
+  fill: #2d5c9a;
+}
+.sk-form-svg .cav { fill: #9c3824; }
+.sk-form-svg .wood { fill: rgba(74, 118, 56, .35); }
+.sk-form-svg .crest { fill: none; stroke: #7b5c34; stroke-width: 1.5; stroke-dasharray: 2 2; }
+
+.sk-legende {
+  display: grid;
+  gap: .28rem;
+  margin-top: .35rem;
+  padding-top: .5rem;
+  border-top: 1px solid rgba(201, 165, 102, .24);
+  font-size: .78rem;
+  color: #cbb692;
+}
+.sk-leg-row { display: flex; align-items: center; gap: .45rem; }
+.sk-dot { display: inline-block; width: .72rem; height: .72rem; border-radius: .14rem; flex-shrink: 0; }
+.sk-dot.eigen { background: #2c63ad; box-shadow: inset 0 0 0 1px #f3dfb2; }
+.sk-dot.feind { background: #b8321f; box-shadow: inset 0 0 0 1px #f3dfb2; }
+.sk-dot.gefahr { border-radius: 999px; background: rgba(168, 36, 24, .32); box-shadow: inset 0 0 0 1px #cf4c3d; }
+.sk-dot.bm { border-radius: 999px; background: #e7b552; box-shadow: inset 0 0 0 1px #2b1b0f; }
+
+.sk-map-wrap {
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+  min-width: 0;
+}
+.sk-canvas {
+  width: min(100%, calc(100vh - 9.4rem));
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: .2rem;
+  cursor: crosshair;
+  box-shadow: 0 0 0 1px #c9a566, 0 .5rem 1.8rem rgba(0, 0, 0, .6);
+}
+.sk-map-hint {
+  margin: 0;
+  font-size: .84rem;
+  color: #e4cfa7;
+  text-align: center;
+}
+.sk-actions {
+  display: grid;
+  gap: .45rem;
+  margin-top: .45rem;
+  padding-top: .5rem;
+  border-top: 1px solid rgba(201, 165, 102, .24);
+}
+.sk-horn {
+  width: 100%;
+  justify-content: center;
+  min-height: 2.45rem;
+  font-size: .92rem;
+}
+
+.fv-strip[hidden], .sk-backdrop[hidden] { display: none; }
+
+/* ---------- Heerprobe (Übung) ---------- */
+.mm-probe-mark {
+  display: inline-block;
+  margin-left: .4rem;
+  font-size: .88rem;
+  vertical-align: middle;
+}
+.mm-probe-mark.neu { color: #f0c259; }
+.mm-probe-mark.fertig { color: #9ad176; }
+.mm-probe-land .mm-kartenbild { width: min(100%, 16.5rem); max-height: 16.5rem; }
+.mm-probe-card { margin-top: .25rem; }
+.mm-probe-card .mm-field-plan { margin: .18rem 0; font-size: .88rem; line-height: 1.28; color: #3f2d1b; }
+.mm-probe-status {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #6b4e29;
+}
+.mm-probe-status.fertig { color: #2f5518; }
+.mm-probe-orders { justify-content: flex-start; gap: .85rem; }
+.mm-probe-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .65rem;
+}
+.mm-probe-gang {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .7rem;
+  padding: .62rem .72rem;
+  border-radius: .22rem;
+  background: rgba(96, 68, 32, .11);
+  box-shadow: inset 0 0 0 1px rgba(102, 70, 34, .3);
+}
+.mm-probe-nr {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font: 700 1.05rem/1 var(--schrift-titel);
+  color: #fff3da;
+  background: #6b2919;
+  box-shadow: inset 0 0 0 1px #b68438;
+}
+.mm-probe-copy { display: grid; gap: .18rem; min-width: 0; }
+.mm-probe-copy b { font: 600 1.15rem/1.05 var(--schrift-titel); color: var(--zinnober-dunkel); }
+.mm-probe-copy p { margin: 0; font-size: .9rem; line-height: 1.28; color: #3f2d1b; }
+.mm-probe-icons { display: flex; gap: .25rem; }
+.mm-probe-icons .mm-svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  overflow: hidden;
+  border-radius: .18rem;
+  box-shadow: 0 0 0 1px #5a3d20;
+}
+.mm-probe-icons .mm-svg > svg { width: 100%; height: 100%; }

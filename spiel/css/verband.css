@@ -1,0 +1,69 @@
+/* Mauerkrone – Fähnlein: Karten über dem Pult und Befehle im Auswahlfeld (js/ui/hud-verband.js). Baut auf css/base.css und css/hud.css auf. */
+.hud { --vbh: 0rem; --vbk: 4rem; } .hud.mit-vb { --vbh: calc(var(--vbk) + .375rem); } .hud.mit-vb.vb-zwei { --vbh: calc(2 * var(--vbk) + .625rem); }
+/* Leave room for saved squads as command hints and dialogue meet the fourth slot. */
+.hud:has(.trupps:not([hidden]) > :nth-child(4)) { --saved-row: 2.5rem; }
+/* Was sonst dicht über dem Pult steht, rückt über die Karten */
+.hud .trupps { bottom: calc(var(--pult) + 2.625rem + var(--vbh)); } .hud .modus { bottom: calc(var(--pult) + 3.25rem + var(--vbh) + var(--saved-row, 0rem)); } .hud .zurufe { bottom: calc(var(--pult) + 6rem + var(--vbh) + var(--saved-row, 0rem)); } .hud .untertitel { bottom: calc(var(--pult) + 3.25rem + var(--vbh) + var(--saved-row, 0rem)); }
+
+/* The book covers the formation cards even if only one row is visible. */
+.hud.buch-da .vb-karten { display: none; }
+.hud.mit-vb.buch-da { --vbh: 0rem; }
+.mit-vb:not(.buch-da) .blase { bottom: max(calc(var(--kt) + 3.25rem), calc(var(--pult) + 3rem + var(--vbh) + var(--saved-row, 0rem))); }
+/* Keep the active command readable above one or two rows of formation cards. */
+.hud.mit-vb:not(.buch-da, .bp-da):has(> .modus:not([hidden])) > :is(.blase, .untertitel) {
+  bottom: calc(var(--pult) + 5.75rem + var(--vbh) + var(--saved-row, 0rem));
+}
+.hud.mit-vb:has(> .modus:not([hidden])):has(> .untertitel:not(.weg)) .zurufe {
+  bottom: calc(var(--pult) + 9.25rem + var(--vbh) + var(--saved-row, 0rem));
+}
+
+/* Reserve the seal's full width during its entrance animation and before the next HUD tick. */
+.hud.mit-vb:not(.buch-da):has(.aud-s:not([hidden])) { --neben: max(17.25rem, calc(var(--reihe, 0rem) + .375rem)); }
+.hud.mit-vb:not(.buch-da):has(.aud-s:not([hidden])):is(.bp-da, :has(.bp-s:not([hidden]))) { --neben: max(24.5rem, calc(var(--reihe, 0rem) + .375rem)); }
+.hud.mit-vb:not(.buch-da):has(.aud-s:not([hidden])):has(.vb:nth-child(13)) { --vbh: calc(2 * var(--vbk) + .625rem); }
+
+/* ---------- Karten ---------- */
+.vb-karten { position: absolute; left: 0; bottom: calc(var(--pult) + 2.625rem); display: flex; flex-wrap: wrap-reverse; gap: .25rem; max-width: 100%; }
+.vb { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .1875rem; width: 8rem; height: var(--vbk); padding: .1875rem .375rem 0; text-align: left; color: var(--text); background: rgba(39, 27, 18, .94); border-radius: .1875rem; box-shadow: inset 0 1px 0 rgba(255, 233, 195, .16), 0 0 0 1px #120c07, 0 .125rem .25rem rgba(8, 5, 3, .5); }
+.vb:hover { background: #4a3625; } .vb.an { box-shadow: inset 0 0 0 .125rem var(--gold), 0 0 0 1px #120c07, 0 .125rem .25rem rgba(8, 5, 3, .5); }
+.vb-k { display: flex; align-items: center; gap: .1875rem; height: 1.625rem; } .vb-n { margin-left: .125rem; font-size: 1.1875rem; line-height: 1; } .vb-k small { align-self: flex-end; margin-bottom: .25rem; font-size: .75rem; line-height: 1; font-weight: 500; color: var(--text-leise); white-space: nowrap; } .vb-b { margin-left: auto; } .vb-g { position: relative; display: inline-flex; } .hud .vb-f { position: absolute; right: -.25rem; bottom: -.1875rem; filter: drop-shadow(0 0 1px #000); }
+.vb-nr { display: grid; justify-items: center; flex: none; width: 1rem; height: 1.625rem; margin-top: -.3125rem; padding-top: .1875rem; font-size: .8125rem; line-height: 1; font-weight: 800; color: #fff4df; background: linear-gradient(90deg, rgba(0, 0, 0, .18), rgba(255, 255, 255, .1) 40%, rgba(0, 0, 0, .2)), var(--team, var(--lasur)); text-shadow: 0 0 .125rem #000; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.vb i { position: relative; display: block; border-radius: .125rem; background: rgba(12, 8, 5, .8); } .vb i > i { position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--w, 0)); transition: width var(--mittel); }
+.vb-mo { height: .4375rem; } .vb .vb-mo > i { background: #7fae4c; } .vb-mo > u { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(12, 8, 5, .85); box-shadow: 1px 0 0 rgba(255, 233, 195, .28); } .vb-at { height: .1875rem; margin-top: -.0625rem; } .vb .vb-at > i { background: #8fa9bd; }
+.vb-w { display: flex; justify-content: space-between; gap: .25rem; font-size: .875rem; line-height: 1.05; white-space: nowrap; overflow: hidden; } .vb-w > b { color: #b4d68c; } .vb-w > span { overflow: hidden; text-overflow: ellipsis; color: #d2c0a0; }
+.vb.s-wankt .vb-mo > i { background: var(--gold); } .vb.s-wankt .vb-w > b { color: var(--achtung); } .vb.s-weicht .vb-mo > i, .vb.s-flieht .vb-mo > i { background: var(--zinnober-hell); } .vb.s-weicht .vb-w > b, .vb.s-flieht .vb-w > b { color: #ffb9a5; }
+.vb.s-weicht { background: rgba(84, 34, 20, .95); } .vb.s-flieht { background: rgba(110, 32, 18, .96); } .vb.s-flieht .vb-k .bi { filter: grayscale(.8); opacity: .7; } .vb.ruft .vb-w > b { font-size: .8125rem; color: #fff4df; }
+.vb.not { animation: vbnot .62s ease-out 3; } .vb.gut { animation: vbgut .62s ease-out 2; } @keyframes vbnot { from { background: #d8472c; box-shadow: 0 0 0 .1875rem #ff8c6e; } } @keyframes vbgut { from { background: #b9862e; box-shadow: 0 0 0 .1875rem var(--gold-hell); } }
+/* Viele Fähnlein: nur Bild, Stärke und Balken. Unten steht der Abschnitt, bei Not das Wort */
+.eng > .vb { width: 4.5625rem; padding-inline: .25rem; } .eng .vb-k small, .eng .vb-k > .vb-b, .eng .vb-w > span { display: none; } .eng .vb-g > .bi:first-child > .mk { width: 1.25rem !important; height: 1.25rem !important; } .eng .vb-w { font-size: .75rem; } .eng .s-fest:not(.ruft) .vb-w > b { display: none; } .eng .s-fest:not(.ruft) .vb-w > span { display: block; }
+
+/* A third row would sit underneath the hotkeys. Use the last column for page ranges. */
+.hud .vb-karten.paged { width: calc(100% - var(--neben) + var(--kt) + .875rem - 5.25rem); display: grid; grid-template-columns: repeat(var(--vb-columns), minmax(0, 1fr)); }
+.vb-karten.paged > .vb { width: auto; pointer-events: auto; }
+.vb-pages {
+  position: absolute; right: 0; bottom: calc(var(--pult) + 2.625rem);
+  display: flex; flex-direction: column; gap: .25rem; width: 5rem;
+  height: calc(2 * var(--vbk) + .25rem); overflow-y: auto;
+}
+.vb-page {
+  flex: 1 0 1.75rem; border-radius: .1875rem; border: 1px solid #120c07;
+  font-weight: 700; color: var(--text); background: rgba(39, 27, 18, .94);
+  box-shadow: inset 0 1px 0 rgba(255, 233, 195, .16);
+}
+.vb-page.picked { color: var(--gold-hell); }
+.vb-page:hover { background: #4a3625; }
+.vb-page[aria-current] { color: #20160b; background: var(--gold); }
+.vb-page.danger { box-shadow: inset 0 -.3125rem 0 var(--zinnober-hell); }
+.hud.buch-da .vb-karten.paged, .hud.buch-da .vb-pages { display: none; }
+.eng .vb-nr, .eng .vb-w { font-size: max(.8125rem, 11px); }
+.eng .vb-w > b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vb-karten.paged { pointer-events: none; }
+
+
+/* ---------- Auswahlfeld ---------- */
+.vb-werte { flex: 1 1 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 18rem)); gap: .375rem 1.5rem; } .vb-z { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; } .vb-z > i { position: relative; flex: 1; height: .5rem; border-radius: .125rem; background: rgba(12, 8, 5, .8); } .vb-z > i > i { position: absolute; inset: 0 auto 0 0; width: calc(100% * var(--w, 0)); border-radius: .125rem; background: #8fa9bd; transition: width var(--mittel); } .vb-z > .vb-mo > i { background: #7fae4c; } .vb-z > .vb-at { margin: 0; }
+.vb-z > b { min-width: 1.5rem; text-align: right; } .vb-z > span:last-child { min-width: 2.75rem; } .vb-z > span:last-child:empty { display: none; } .s-wankt .vb-z > .vb-mo > i { background: var(--gold); } .s-weicht .vb-z > .vb-mo > i, .s-flieht .vb-z > .vb-mo > i { background: var(--zinnober-hell); } [data-art='truppen'] .vb-werte + .wgs { height: auto; }
+.hud-tip .hinweis-titel > .tr { font-size: 1rem; }
+.vb-t { align-content: start; } .vb-hs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
+.hud .vb-h { position: relative; flex-direction: column; justify-content: center; gap: .0625rem; min-height: 2.875rem; padding: .125rem 0 .1875rem; font-size: .8125rem; line-height: 1; } .vb-h.matt { opacity: .55; } .vb-h .kz { position: absolute; right: .1875rem; top: .125rem; min-width: 0; height: auto; padding: 0; font-size: .75rem; font-weight: 800; background: none; box-shadow: none; text-shadow: 0 0 .1875rem #000, 0 0 .125rem #000, 0 1px 0 #000; }
+.vb-r.viel > .bef { height: 1.9375rem; } .vb-t:has(.viel) { gap: .1875rem; } .hud .vb-t:has(.viel) .vb-h { min-height: 2.75rem; } .vb-t .ha.zw { gap: .25rem; } .hud .vb-o { width: 2.375rem; min-height: 1.875rem; height: 1.875rem; }

@@ -1,0 +1,75 @@
+/* Zwischenszenen (js/szene/spieler.js): Rahmen aus dunkler Eiche, Zählzeile oben, Untertitel und Antworten unten, Schleier aus Schnee oder Dunkel. Schrift steht nur auf den Balken, nie im Bild.
+   Balken und Schleier bewegen sich über transform und opacity: Das läuft auch weiter, während die Abschrift der Welt entsteht. Die Höhe des unteren Balkens liest die Kamera mit und rückt die Bildmitte nach. */
+.szene { --rest: max(10.75rem, calc(100vh - 100vw / 2.15)); --oben: calc(var(--rest) * .34); --unten: calc(var(--rest) * .66); position: fixed; inset: 0; z-index: 40; overflow: hidden; color: #e6dabd; cursor: none; user-select: none; -webkit-user-select: none; }
+.szene.zeiger, .szene.halt { cursor: default; } .szene.fort { opacity: 0; transition: opacity .42s ease-out; pointer-events: none; }
+.szene:focus { outline: none; }
+.sz-schleier { position: absolute; inset: 0; background: #0d0906; opacity: 0; transition: opacity 1.15s ease-out; } .szene.schnee > .sz-schleier { background: linear-gradient(#e3e8ea, #d6dde1); } .sz-schleier.da { opacity: 1; transition: opacity .5s ease-in .16s; } .sz-schleier.zu.da { transition: opacity .34s ease-in; } .sz-schleier.sofort { opacity: 1; transition: none; }
+
+/* ---------- Balken ---------- */
+.sz-oben, .sz-unten { position: absolute; left: 0; right: 0; background: linear-gradient(rgba(15, 10, 6, .8), rgba(15, 10, 6, .68)), var(--eiche-dunkel) var(--bild-eiche) 0 0 / 45rem auto; transition: transform .42s cubic-bezier(.2, .7, .2, 1); }
+.sz-oben { top: 0; display: flex; align-items: center; gap: 1.25rem; padding: 0 1.625rem; min-height: max(44px, var(--oben)); transform: translateY(-104%); box-shadow: inset 0 -.125rem 0 #0b0704, inset 0 -.1875rem 0 rgba(255, 226, 180, .13), 0 .125rem .875rem rgba(5, 3, 1, .5); }
+.sz-unten { bottom: 0; transform: translateY(104%); display: grid; grid-template-rows: var(--unten) 0fr; box-shadow: inset 0 .125rem 0 #0b0704, inset 0 .1875rem 0 rgba(255, 226, 180, .13), 0 -.125rem .875rem rgba(5, 3, 1, .5); transition: transform .42s cubic-bezier(.2, .7, .2, 1), grid-template-rows .4s cubic-bezier(.3, .7, .2, 1); }
+.szene.da > .sz-oben, .szene.da > .sz-unten { transform: none; }
+
+/* ---------- Schrift ---------- */
+.sz-zeile { flex: 1; min-width: 0; padding: 5px 0; margin: 0; font-size: max(15px, 1.1875rem); line-height: 1.15; letter-spacing: .01em; color: #cdbf9e; } .sz-zeile.neu { animation: sz-neu 2.6s ease-out; } @keyframes sz-neu { from { color: #f2cf83; } 45% { color: #f2cf83; } }
+.sz-wink, .sz-pause { flex: none; min-height: 44px; padding: 0 .35em; font-size: max(14px, 1rem); color: #b6a584; transition: color .15s; touch-action: manipulation; }
+.sz-pause { display: flex; align-items: center; justify-content: center; gap: .45em; color: #dbc599; }
+.sz-pause span { width: 2.8em; text-align: left; }
+.sz-pause kbd { font: inherit; font-size: .85em; line-height: 1.2; width: 1.4em; border-radius: var(--rund); border: 1px solid #856e4b; }
+.sz-pause::before { content: ''; width: .62em; height: .75em; border-inline: .2em solid #d3ab5c; }
+.szene.halt .sz-pause::before { border: none; background: #f1ce7f; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.sz-wink:hover, .sz-pause:hover, .szene.halt .sz-pause { color: #ffdfa0; }
+.szene.halt .sz-wort.da { opacity: 1; transition: none; color: #f1e6cb; }
+.szene.halt .sz-zeile { animation-play-state: paused; }
+.szene.halt .sz-antwort { background: none; cursor: default; }
+.sz-wort { margin: 0; align-self: center; justify-self: center; max-width: min(60rem, 100vw - 4rem); padding: 0 1rem .125rem; font-size: max(18px, 1.5rem); line-height: 1.26; text-align: center; text-wrap: balance; opacity: 0; transition: opacity .22s; } .sz-wort.da { opacity: 1; } .sz-wort b { font-weight: 700; color: #d3ab5c; margin-right: .5em; } .sz-wort b:empty { display: none; }
+.sz-wort.leise { color: #b9ab8b; font-style: italic; } .sz-wort.leise b { color: #a8946a; font-weight: 500; }
+
+/* ---------- Antworten ---------- */
+.sz-wahl { min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: .75rem; width: min(82rem, 100vw - 3.25rem); margin: 0 auto; visibility: hidden; } .szene.fragt > .sz-unten { grid-template-rows: var(--unten) 1fr; } .szene.fragt .sz-wahl { visibility: visible; padding-bottom: 1.375rem; }
+.sz-antwort { position: relative; display: grid; align-content: start; gap: .1875rem; min-height: 4.375rem; padding: .625rem .875rem .6875rem 2.625rem; text-align: left; background: rgba(236, 223, 196, .055); border-radius: var(--rund); box-shadow: inset 0 0 0 1px rgba(216, 186, 130, .26), 0 1px 0 rgba(5, 3, 1, .6); transition: background-color .12s, box-shadow .12s; }
+.sz-antwort kbd { position: absolute; left: .875rem; top: .5625rem; font: 700 1.1875rem/1.25 var(--schrift); color: #d3ab5c; } .sz-antwort b { font-size: 1.1875rem; line-height: 1.2; font-weight: 700; color: #f1e6cb; text-wrap: balance; } .sz-antwort small { font-size: 1rem; line-height: 1.2; text-wrap: balance; color: #b8aa8a; }
+.sz-antwort:hover, .sz-antwort:focus-visible { background: rgba(217, 164, 65, .17); box-shadow: inset 0 0 0 1px rgba(244, 210, 131, .7); } .sz-antwort:active { background: rgba(217, 164, 65, .3); } .sz-antwort[aria-disabled='true'] { background: none; cursor: not-allowed; } .sz-antwort[aria-disabled='true'] > * { opacity: .55; } .sz-antwort[aria-disabled='true'] > small { opacity: 1; color: #d98a6b; }
+
+/* Die Schrift der übrigen Spielwelt skaliert mit dem Fenster. Eine
+   Entscheidung muss auch im geteilten Fenster noch lesbar bleiben. */
+.sz-antwort:focus-visible, .sz-wink:focus-visible, .sz-pause:focus-visible {
+  outline: 2px solid #f1ce7f;
+  outline-offset: -2px;
+}
+@media (max-width: 1030px) {
+  .szene { --oben: max(44px, calc(var(--rest) * .34)); --unten: max(58px, calc(var(--rest) * .66)); }
+  .sz-oben { gap: 12px; padding: 0 14px; }
+  .sz-wink { max-width: 30%; }
+  .sz-unten { grid-template-rows: minmax(var(--unten), auto) 0fr; }
+  .szene.fragt > .sz-unten { grid-template-rows: minmax(var(--unten), auto) 1fr; }
+  .sz-wort { max-width: calc(100vw - 20px); padding: 6px 4px; }
+  .sz-wahl { width: calc(100vw - 24px); gap: 7px; }
+  .szene.fragt .sz-wahl { padding-bottom: 10px; }
+  .sz-antwort { gap: 3px; padding: 7px 8px 8px 25px; min-height: 48px; }
+  .sz-antwort kbd { left: 8px; top: 7px; font-size: 15px; }
+  .sz-antwort b { font-size: max(15px, 1.1875rem); }
+  .sz-antwort small { font-size: max(13px, 1rem); color: #d3c4a4; }
+}
+@media (max-width: 680px) {
+  .sz-taste { display: none; }
+  .sz-oben { padding: 0 10px; gap: 9px; }
+  .sz-wink { max-width: 6.4em; }
+  .sz-wort { font-size: 16px; }
+  .sz-wahl { width: calc(100vw - 12px); gap: 4px; }
+  .szene.fragt .sz-wahl { max-height: 45vh; overflow-y: auto; overscroll-behavior: contain; }
+  .sz-antwort { padding: 6px 5px 6px 19px; }
+  .sz-antwort kbd { left: 5px; top: 6px; font-size: 14px; }
+  .sz-antwort b { font-size: 14px; }
+  .sz-antwort small { font-size: 12px; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .szene { --oben: max(58px, 13vh); --unten: max(92px, 21vh); }
+  .szene.fragt { --unten: max(72px, 12vh); }
+}
+@media (max-width: 680px) and (min-height: 540px), (max-width: 450px) {
+  .sz-wahl { grid-template-columns: 1fr; width: calc(100vw - 24px); }
+  .sz-antwort { padding-left: 28px; }
+  .sz-antwort kbd { left: 9px; }
+}

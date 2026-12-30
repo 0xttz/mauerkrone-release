@@ -1,0 +1,126 @@
+/* Tafel und Fragen der Preußen-Kapitel (js/ui/hud-kapitel.js) */
+/* --kl: Breite der linken Spalte, --oben: Unterkante der Zielliste (setzt hud-kapitel.js). Unten endet die Tafel über den Knöpfen der Minikarte */
+.hud { --kl: 18rem; } .hud.mit-wie, .hud:has(.ak-k:not([hidden])) { --kl: 21rem; }
+.in-kapitel .ziele { width: var(--kl); }
+.kapitel { --oben: 16rem; position: absolute; left: .5rem; top: var(--oben); width: var(--kl); max-height: calc(100vh - var(--oben) - var(--kt) - 3rem); padding: .5rem .75rem .625rem; font-size: .875rem; scrollbar-gutter: auto; scrollbar-width: thin; scrollbar-color: rgba(96, 68, 32, .5) transparent; }
+.kt-d { display: block; font-size: .9375rem; } .kt-s { margin: .25rem 0; }
+.kt-b { display: flex; gap: .3125rem; margin: .375rem 0 .25rem; } .kt-b i { flex: 1; height: 1.25rem; border: 1px solid var(--tinte-weich); border-radius: 2px 2px 0 0; background: rgba(60, 45, 30, .12); } .kt-b i.an { background: linear-gradient(#5c5650, #a5452c 75%); }
+.kt-r { display: flex; justify-content: space-between; gap: .75rem; padding: .0625rem 0; } .kt-r b { text-align: right; font-weight: 600; } .kt-r.gut b { color: #35602c; } .kt-r.schlecht b { color: #97271c; } .kt-r.ruhig b { color: #35602c; } .kt-r.wach b { color: #8a5300; font-weight: 700; } .kt-r.knapp b { color: #a3200f; font-weight: 800; }
+.kt-o { margin: .25rem .5rem 0 0; padding: 0; border: 0; background: none; color: inherit; text-decoration: underline; cursor: pointer; font-size: .8125rem; }
+.kt-k { display: grid; gap: .375rem; margin-top: .375rem; } .kt-k .knopf, .kf-w .knopf { display: grid; height: auto; text-align: left; white-space: normal; padding: .375rem .625rem; line-height: 1.3; } .kt-k small, .kf-w small { font-weight: 400; opacity: .85; font-size: .78rem; }
+.kfrage { position: absolute; left: 50%; top: 5.5rem; transform: translateX(-50%); width: min(38rem, 60vw); display: flex; gap: .875rem; padding: .875rem 1rem; z-index: 6; } .kf-p { flex: 0 0 auto; } .kfrage p { margin: .25rem 0 .5rem; line-height: 1.4; } .kf-w { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .375rem; }
+.kt-rechnung { margin: .5rem 0; columns: 2; column-gap: 1.5rem; font-size: .875rem; } .kt-rechnung h3 { column-span: all; margin: 0 0 .25rem; } .kt-rechnung p { margin: 0 0 .3rem; break-inside: avoid; }
+.kf-p svg { width: 8.5rem !important; height: auto !important; display: block; } /* das Bildnis bringt feste Maße mit, die Antworten brauchen den Platz */
+.kt-r .kt-o { margin: 0; font-size: inherit; text-align: left; }
+/* Die Sprechblase weicht der Tafel aus */
+.hud:has(.kapitel:not([hidden])) .blase { left: calc(var(--kl) + 1.25rem); }
+/* Was jetzt dran ist: die wichtigste Zeile der Tafel */
+.kt-n { margin: .25rem 0 .375rem; padding: .25rem 0 .25rem .5rem; border-left: 3px solid #a5452c; font-weight: 700; color: #7c2415; line-height: 1.28; }
+/* In den Kapiteln zählt nur Holz: Anzeigen ohne Bedeutung und gesperrte Bauten bleiben weg */
+.in-kapitel :is([data-ui="top:gold"], [data-ui="top:stone"], [data-ui="top:iron"], [data-ui="top:pitch"], [data-ui="top:food"], [data-ui="top:ale"], [data-ui="top:people"], [data-ui="top:pop"], [data-ui="top:honour"]), .in-kapitel .leiste .grp:not(:has([data-ui="top:wood"])), .in-kapitel [data-ui^="cat:"]:not([data-ui="cat:castle"]), .in-kapitel .karte.zu, .in-kapitel .suche { display: none; }
+.ohne-bau .leiste .grp { display: none; }
+.in-kapitel .anz.zeit .as, .in-kapitel .zi.fertig { display: none; }
+.in-kapitel .unten { width: auto; } .in-kapitel .bau-gitter { grid-template-columns: repeat(3, 6.25rem); grid-template-rows: 5rem; }
+/* Ohne Baumenü: Reiter und Raster bleiben weg, gewählte Truppen und Verwundete zeigen ihre Befehle */
+.ohne-bau .bau-reiter, .ohne-bau .pult:not(:has(> .auswahl:is([data-art="truppen"], [data-art="litters"], [data-art="fremd"]):not([hidden]))) { display: none; }
+.ohne-bau .auswahl[data-art="litters"] { height: auto; min-height: 5rem; align-items: center; max-width: 46rem; }
+.ohne-bau [data-art="litters"] .wl { width: 14rem; }
+.ohne-bau [data-art="litters"] .wm { font-size: 1rem; line-height: 1.24; }
+/* Datum und nächster Schritt bleiben stehen, wenn die Tafel rollt */
+.kt-h { position: sticky; top: -.5rem; z-index: 1; margin: -.5rem -.75rem 0; padding: .5rem .75rem .125rem; background: var(--pergament) var(--bild-pergament) 0 0 / 22.5rem auto; }
+.kf-o { margin: 0 0 0 .625rem; }
+
+/* Leave room for both parties and the minimap controls between bells. */
+.kapitel[data-art="glocke"] .kt-r { padding-block: 0; }
+.kapitel[data-art="glocke"] .kt-k { gap: .25rem; }
+.kapitel[data-art="glocke"] .kt-k .knopf { display: block; padding: .2rem .5rem; line-height: 1.18; }
+.kapitel[data-art="glocke"] .kt-k small { margin-inline-start: .5rem; }
+
+/* Bartenstein: Das Zeichen wechselt unter dem Zeiger, ohne den Knopf zu verschieben. */
+.kapitel[data-art="glocke"]:has(.kt-schuss) .kt-n { min-height: calc(2.6em + .5rem); }
+.kapitel[data-art="glocke"] .kt-h .kt-k { margin: 0 0 .375rem; }
+.kapitel[data-art="glocke"] .kt-k .kt-schuss { min-height: 3rem; text-align: center; }
+.kapitel[data-art="glocke"] .kt-schuss small { display: block; margin: .125rem 0 0; }
+/* Die Tempozeile entfällt beim Schuss. Ihr Platz hält „Zeigen“ unter dem Zeiger. */
+.kapitel[data-art="glocke"]:has(.kt-schuss) > .kt-s[hidden] + .kt-z { padding-top: calc(1.2em + .5rem); }
+.kapitel[data-art="glocke"] > .kt-o { display: block; min-height: max(24px, 1.875rem); margin: 0; }
+
+/* ---------- Anleitung: was jetzt dran ist und mit welchen Handgriffen ---------- */
+.mit-wie .kt-d { font-size: .875rem; font-weight: 600; color: var(--tinte-weich); }
+.mit-wie .kt-n { margin: .3125rem 0 .4375rem; padding: 0; border: 0; font-size: 1.1875rem; font-weight: 800; line-height: 1.2; color: #7c2415; text-wrap: pretty; }
+.kt-w { list-style: none; counter-reset: schritt; display: grid; gap: .375rem; margin: 0 0 .5rem; padding: .5rem .5rem .5625rem; background: rgba(255, 250, 236, .62); border-radius: .1875rem; box-shadow: inset 0 0 0 1px rgba(74, 52, 28, .22); }
+.kt-w[hidden] { display: none; }
+.kt-w li { counter-increment: schritt; display: grid; grid-template-columns: 1.375rem minmax(0, 1fr); gap: .5rem; font-size: 1rem; font-weight: 500; line-height: 1.4; }
+.kt-w li::before { content: counter(schritt); display: grid; place-items: center; width: 1.375rem; height: 1.375rem; font-size: .875rem; font-weight: 800; line-height: 1; color: #fff4df; background: var(--zinnober); border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(60, 14, 6, .45); }
+.kt-w li.allein { display: block; } .kt-w li.allein::before { content: none; }
+.kt-w .taste { min-width: 1.25rem; margin: 0 .125rem .125rem; padding: 0 .3125rem .0625rem; font-size: .8125rem; line-height: 1.2; white-space: nowrap; box-shadow: 0 0 0 1px rgba(74, 52, 28, .75), 0 .125rem 0 0 #8c7650, 0 .125rem 0 1px rgba(74, 52, 28, .75); }
+
+/* Vorspulen ist kein Befehl: klein, unter eigener Zeile */
+.kt-zeit { margin: .25rem 0 -.125rem; padding-top: .3125rem; border-top: 1px solid rgba(74, 52, 28, .25); font-size: .8125rem; color: var(--tinte-weich); }
+.kapitel .kt-k .knopf.zeit { min-height: 0; padding: .1875rem .5rem .25rem; font-size: .875rem; font-weight: 600; color: var(--tinte); text-shadow: none; background: rgba(96, 68, 32, .12); box-shadow: inset 0 0 0 1px rgba(74, 52, 28, .4); }
+.kapitel .kt-k .knopf.zeit small { display: block; margin: 0; }
+.kapitel .kt-k .knopf.zeit:hover:not(:disabled) { background: rgba(96, 68, 32, .22); }
+
+/* ---------- Befehle des Kapitels in der Truppenleiste (missionsbefehle in hud-wahl.js) ---------- */
+.mb-l { flex: none; width: 11.5rem; display: grid; align-content: start; gap: .3125rem; padding-right: .75rem; border-right: 1px solid rgba(10, 6, 3, .7); box-shadow: 1px 0 0 var(--mulde-kante); }
+.mb-l[hidden] { display: none; }
+.mb-l .mb { min-height: 2.25rem; }
+.mb-l .mb.an { box-shadow: inset 0 0 0 .125rem var(--gold), 0 0 0 1px #120c07; }
+.auswahl .ohne-taste > .kz { display: none; }
+
+/* Bartenstein: Der Knopf steht über den Handgriffen, damit er stehen bleibt, wenn sich deren Zahl ändert */
+.mit-wie .kapitel[data-art="glocke"]:has(.kt-schuss) .kt-n { min-height: 2.4em; }
+.mit-wie .kapitel:has(.kt-h .kt-schuss) .kt-h { display: flex; flex-direction: column; }
+.mit-wie .kapitel .kt-h > .kt-w { order: 2; }
+
+/* ---------- Auftragskarte (js/ui/hud-auftrag.js) ---------- */
+.ak { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(14, 9, 5, .42); animation: ak-da .18s ease-out; }
+.ak[hidden] { display: none; }
+@keyframes ak-da { from { opacity: 0; } }
+.ak-b { width: min(35rem, 90vw); max-height: 88vh; overflow-y: auto; padding: 1.375rem 1.75rem 1.25rem; }
+.ak-b h2 { margin: 0; font: 600 2rem/1.1 var(--schrift-titel); text-align: center; }
+.ak-b .trenner { margin: .5rem 0 .625rem; }
+.ak-t { margin: 0 0 .875rem; font-size: 1.125rem; line-height: 1.4; text-align: center; text-wrap: balance; }
+.ak-b .kt-w { gap: .625rem; margin: 0; padding: .875rem 1rem 1rem; }
+.ak-b .kt-w li { grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem; font-size: 1.125rem; }
+.ak-b .kt-w li::before { width: 1.75rem; height: 1.75rem; font-size: 1.0625rem; }
+.ak-b .kt-w .taste { font-size: .9375rem; }
+.ak-f { display: flex; justify-content: center; margin-top: 1rem; } .ak-f .knopf { min-width: 12rem; justify-content: center; gap: .625rem; }
+.mit-auftrag .steht-b { display: none; }
+.kt-h > .ak-k { position: absolute; right: .625rem; top: .4375rem; padding: .0625rem .4375rem .125rem; font-size: .8125rem; font-weight: 700; color: #7c2415; border-radius: .1875rem; box-shadow: inset 0 0 0 1px rgba(124, 36, 21, .55); }
+.kt-h > .ak-k:hover, .kt-h > .kt-wie-btn:hover { background: rgba(124, 36, 21, .1); }
+.kt-h > .kt-wie-btn { position: absolute; right: .625rem; top: .4375rem; padding: .0625rem .4375rem .125rem; font-size: .8125rem; font-weight: 700; color: #7c2415; border-radius: .1875rem; box-shadow: inset 0 0 0 1px rgba(124, 36, 21, .42); }
+.kt-h > .kt-wie-btn[aria-pressed="true"] { background: rgba(124, 36, 21, .14); }
+.kt-h:has(.ak-k:not([hidden])) > .kt-wie-btn { right: 4.35rem; }
+.kt-h:has(.ak-k:not([hidden]), .kt-wie-btn:not([hidden])) .kt-d { padding-right: 4.25rem; }
+.kt-h:has(.ak-k:not([hidden])):has(.kt-wie-btn:not([hidden])) .kt-d { padding-right: 7.5rem; }
+
+/* Mit der Spalte der Kapitelbefehle braucht das Pult mehr Breite, sonst stehen die Waffengattungen untereinander */
+.hud:has(.mb-l:not([hidden])) .unten { width: 76rem; }
+
+/* ---------- Schilder der Marken im Gelände (js/ui/hud-marken.js) ---------- */
+.marken { position: absolute; inset: 0; overflow: hidden; pointer-events: none !important; }
+.kt-nw { white-space: nowrap; }
+.ma { position: absolute; left: 0; top: 0; padding: .125rem .5rem .1875rem; font-size: .9375rem; font-weight: 700; line-height: 1.2; white-space: nowrap; border-radius: .1875rem; will-change: transform; pointer-events: none; }
+.ma::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -.3125rem; border: .3125rem solid transparent; border-bottom: 0; border-top-color: currentColor; }
+.ma.ziel { color: #20160b; background: var(--gold-hell); box-shadow: 0 0 0 1px #2a1b07, 0 .1875rem .5rem rgba(8, 5, 3, .5); } .ma.ziel::after { border-top-color: var(--gold-hell); }
+.ma.ort { color: var(--tinte); background: var(--pergament); box-shadow: 0 0 0 1px rgba(42, 27, 7, .8), 0 .125rem .375rem rgba(8, 5, 3, .45); font-weight: 600; } .ma.ort::after { border-top-color: var(--pergament); }
+.ma.gefahr { color: #fff0dc; background: #8c2a18; box-shadow: 0 0 0 1px #2b0d06, 0 .1875rem .5rem rgba(8, 5, 3, .5); } .ma.gefahr::after { border-top-color: #8c2a18; }
+.ma.linie { padding: 0 .375rem .0625rem; font-size: .8125rem; font-weight: 600; color: #f6e9cf; background: rgba(29, 20, 13, .78); } .ma.linie::after { content: none; }
+.ma.linie::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-right: .3125rem; border-radius: 50%; background: #ffeec2; }
+.ma.linie:is(.foe, .bad, .streife, .feind, .grenze)::before { background: #ff5a30; } .ma.linie.weg::before { background: #ffe09a; } .ma.linie.moeglich::before { background: #d9b48a; } .ma.linie.good::before { background: #7fdc6c; } .ma.linie.warn::before { background: #ffb81f; }
+.we-w { font-size: .875rem; font-weight: 600; opacity: .8; font-variant-numeric: tabular-nums; }
+
+/* Solange die Auftragskarte offen ist, schweigt die Sprechblase. Danach steht sie wieder da */
+.mit-auftrag .blase { visibility: hidden; }
+
+/* Gruppen eines Kapitels: Taste, Name, Lage. Die gewählte trägt den Rahmen der Auswahl */
+.kapitel[data-art="glocke"] .kt-k .kt-trupp { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; align-items: center; padding: .25rem .5rem .3125rem; }
+.kapitel .kt-trupp .taste { grid-row: 1 / span 2; min-width: 1.5rem; margin: 0; text-align: center; }
+.kapitel[data-art="glocke"] .kt-k .kt-trupp small { grid-column: 2; margin: 0; font-size: .8125rem; opacity: .95; }
+.kapitel .kt-trupp small:empty { display: none; }
+.kapitel .kt-k .kt-trupp.an { box-shadow: inset 0 0 0 .125rem var(--gold), 0 0 0 1px #120c07; }
+.mb-l .mb.gemerkt { box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 1px #120c07; opacity: .8; }
+.kf-w small { font-size: .875rem; line-height: 1.35; } .kf-w .knopf { align-content: start; }
+/* Hier wird niemand entlassen: Jeder zählt */
+.ohne-bau [data-ui="cmd:disband"] { display: none; }

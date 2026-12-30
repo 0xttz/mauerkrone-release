@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mauerkrone</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<meta name="claude:search" content="Mauerkrone ist ein eigenständiges Burgen-Echtzeitstrategiespiel im Browser. Burg bauen, Volk versorgen, Handel, Ehre und Hofleben, Mauern, Belagerungsgerät und Stürme gegen zehn KI-Burgherren. Mit Kampagne, Gefecht, Wirtschaftsaufträgen und freiem Bauen. Läuft mit WebGPU, WebGL2 als Rückfallebene.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/spiel.css">
+<link rel="stylesheet" href="css/verfolgen.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/verband.css">
+<link rel="stylesheet" href="css/kapitel.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/ladefilm.css">
+<link rel="stylesheet" href="css/ladefoto.css">
+<link rel="stylesheet" href="css/burgstart.css">
+<link rel="stylesheet" href="css/fraktion.css">
+<link rel="stylesheet" href="css/stimmen.css">
+<link rel="stylesheet" href="css/belagerung.css">
+<link rel="stylesheet" href="css/fechtboden.css">
+<link rel="stylesheet" href="css/sturmlage.css">
+<link rel="stylesheet" href="css/buch.css">
+<link rel="stylesheet" href="css/siegel.css">
+<link rel="stylesheet" href="css/viertelstunde.css">
+<link rel="stylesheet" href="css/abnahme.css">
+<link rel="stylesheet" href="css/feldschlacht.css">
+<script type="importmap">{"imports":{"three":"./lib/three.webgpu.js","three/webgpu":"./lib/three.webgpu.js","three/tsl":"./lib/three.tsl.js","three/addons/":"./lib/jsm/"}}</script>
+<link rel="modulepreload" href="js/data/landbriefe.js">
+<link rel="modulepreload" href="js/ui/landbrief.js">
+</head>
+<body>
+<canvas id="c" aria-label="Spielfeld"></canvas>
+<div id="ui"></div>
+<div id="vorhang" class="landbrief">
+  <section class="vh-mitte lb-satz">
+    <div class="lb-rubrik"></div>
+    <h1 class="vh-name">Mauerkrone</h1>
+    <img class="lb-rebe" alt="" src="assets/landbrief/rebe.webp">
+    <footer>
+      <div class="vh-balken lb-stand" role="progressbar" aria-label="Ladefortschritt"><i id="vh-balken" class="vh-krone"></i></div>
+      <div class="lb-zustand">
+        <span class="vh-zeile" id="vh-zeile" role="status">Die Zugbrücke geht herunter</span>
+        <span class="zahl" id="vh-zahl" aria-hidden="true"></span>
+      </div>
+    </footer>
+  </section>
+  <div class="vh-unten" id="vh-unten" hidden>
+    <button type="button" class="vh-abnahme" id="vh-abnahme" aria-pressed="false" title="Release-Abnahme-Rundgang starten">
+      <span id="vh-abnahme-txt">Abnahme</span><kbd class="vh-kbd">R</kbd>
+    </button>
+    <span class="vh-sub" id="vh-sub" hidden></span>
+  </div>
+</div>
+<script type="module">
+import { vorspann } from './js/ui/landbrief.js';
+vorspann(document.getElementById('vorhang'), location.pathname === '/bauhuette/vorspann');
+</script>
+<script type="module" src="js/main.js"></script>
+<script type="module">
+import { abnahmeSichtbar, frei } from './js/ui/entwickler.js';
+if (abnahmeSichtbar()) {
+  const b = document.getElementById('vh-abnahme'), t = document.getElementById('vh-abnahme-txt'), v = document.getElementById('vorhang');
+  document.getElementById('vh-unten').hidden = false;
+  const set = an => {
+    window.__abnahmeStart = !!an;
+    b.setAttribute('aria-pressed', an ? 'true' : 'false');
+    t.textContent = an ? 'Abnahme vorgemerkt' : 'Abnahme';
+    try { if (an) sessionStorage.setItem('mk.abnahme', '1'); else sessionStorage.removeItem('mk.abnahme'); } catch {}
+  };
+  try { if (sessionStorage.getItem('mk.abnahme') === '1') set(true); } catch {}
+  b.addEventListener('click', () => set(!window.__abnahmeStart));
+  addEventListener('keydown', e => {
+    if (!frei(e) || e.shiftKey || e.code !== 'KeyR' || v.hidden || v.classList.contains('weg') || v.classList.contains('fehler')) return;
+    e.preventDefault();
+    set(!window.__abnahmeStart);
+  }, true);
+}
+</script>
+<script type="module" src="js/fortsetzen.js"></script>
+</body>
+</html>

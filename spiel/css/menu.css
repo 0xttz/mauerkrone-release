@@ -1,0 +1,396 @@
+/* Menü: alle Bildschirme außerhalb der Partie. Grundbausteine (Knöpfe, Tafeln, Pergament) kommen aus css/base.css, gemalte Flächen aus js/ui/menu-malen.js.
+   Alles in rem; das Menü stellt --ui nach Fenstergröße. Klassen mit mm- gehören nur hierher. */
+.mm { position: fixed; inset: 0; z-index: 60; overflow: hidden; color: var(--text); user-select: none; -webkit-user-select: none; outline: none; }
+.mm[hidden] { display: none; }
+.mm-grund { position: absolute; z-index: -1; pointer-events: none; }
+.mm-svg { display: inline-flex; flex: none; line-height: 0; } .mm-svg > svg { display: block; }
+.mm-ort, .mm-oben, .mm-seite { position: absolute; inset: 0; } .mm-oben { pointer-events: none; z-index: 5; } .mm-oben > * { pointer-events: auto; }
+.mm-ort { isolation: isolate; }
+.mm-wand { position: absolute; inset: 0; isolation: isolate; visibility: hidden; background: #2b1d13; } .mm.deckt > .mm-wand { visibility: visible; }
+.mm-wand::after { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 75% at 24% 12%, rgba(255, 190, 104, .17), transparent 70%), radial-gradient(75% 85% at 50% 45%, transparent 52%, rgba(6, 3, 1, .56)); animation: mm-kerze 5.5s ease-in-out infinite alternate; }
+@keyframes mm-kerze { 0% { opacity: 1 } 30% { opacity: .9 } 45% { opacity: .98 } 70% { opacity: .86 } 100% { opacity: 1 } }
+.mm h1, .mm h2, .mm h3 { cursor: default; } .mm input, .mm textarea { user-select: text; -webkit-user-select: text; }
+
+/* ---------- Startbild und Rast: Wegweiser ---------- */
+.mm-start { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; padding: 1.75rem 0 1.25rem 3.25rem; pointer-events: none; } .mm-start > * { pointer-events: auto; }
+.mm-start::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 46rem; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(14, 9, 5, .56), rgba(14, 9, 5, .34) 42%, transparent); }
+.mm-startlogo { width: 33rem; margin: 0 0 .25rem -.5rem; }
+.mm-startlogo > .mm-logo { font-size: min(5.65rem, 9.5vh, 15vw); padding: .2em 0 .03em .18em; }
+.mm-start.pause .mm-startlogo > h1 { font-size: 4.5rem; color: var(--pergament-hell); text-shadow: 0 .1875rem .25rem rgba(10, 6, 3, .8); padding: .25rem 0 0 1rem; } .mm-rastet > .hud { opacity: 0; visibility: hidden; transition: opacity .16s, visibility 0s .16s; } /* bei der Rast nur Wegweiser und Burg, sonst liegt die Tafel mit den Aufträgen unter der Überschrift */ .mm-rast { padding-left: 1.125rem; font-size: 1.1875rem; font-weight: 700; color: var(--pergament); text-shadow: 0 1px .1875rem #0a0603, 0 0 .75rem #0a0603; }
+.mm-wegweiser { position: relative; isolation: isolate; display: grid; gap: .5rem; align-content: start; justify-items: start; padding: 2.375rem 0 0; } .mm-pfosten { position: absolute; left: 2.625rem; top: 0; bottom: -7rem; width: 4rem; z-index: -1; isolation: isolate; }
+.mm-weiter { display: contents; }
+.mm-arm { position: relative; isolation: isolate; display: flex; align-items: center; width: calc(30rem - var(--lang) * .6); min-height: 4.375rem; margin-left: var(--lang); padding: .125rem 3rem .4375rem calc(6.75rem - var(--lang)); text-align: left; color: #f6ead0; transform: rotate(var(--dreh)); transform-origin: 4rem 50%; transition: transform var(--mittel), filter var(--kurz); text-shadow: 0 .125rem .125rem rgba(14, 7, 2, .85); }
+.mm-armtext { display: grid; gap: .0625rem; } .mm-arm b { font: 600 2rem/1 var(--schrift-titel); letter-spacing: .01em; white-space: nowrap; } .mm-arm small { font-size: 1.0313rem; line-height: 1.1; font-weight: 500; color: #e3cfa9; white-space: nowrap; }
+.mm-wegweiser.maus .mm-arm:hover, .mm-wegweiser:not(.maus) .mm-arm:focus-visible { transform: rotate(var(--dreh)) translateX(.625rem); filter: brightness(1.14); outline: none; } .mm-wegweiser .mm-arm:not(.klein):active { transform: rotate(var(--dreh)) translateX(.375rem) translateY(1px); filter: brightness(.95); } .mm-wegweiser.maus .mm-arm:hover b, .mm-wegweiser:not(.maus) .mm-arm:focus-visible b { color: var(--gold-hell); }
+.mm-arm::after { content: ''; position: absolute; left: -2rem; top: 50%; width: 1.5rem; height: 1.25rem; margin-top: -.8125rem; background: var(--gold); clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%, 34% 50%); opacity: 0; transform: translateX(-.5rem); transition: opacity var(--kurz), transform var(--mittel); filter: drop-shadow(0 1px 1px #0a0603); } .mm-arm:focus-visible { outline: none; } .mm-wegweiser.maus .mm-arm:hover::after, .mm-wegweiser:not(.maus) .mm-arm:focus-visible::after { opacity: 1; transform: none; }
+.mm-arm.haupt { min-height: 4.875rem; width: 32.5rem; } .mm-arm.haupt b { font-size: 2.3125rem; color: #fff4df; } .mm-arm.haupt small { color: #f7d9bd; }
+.mm-kleine { display: grid; grid-template-columns: repeat(3, 10rem); gap: .4375rem .4375rem; margin: .5rem 0 0 .75rem; }
+.mm-arm.klein { width: auto; min-height: 2.75rem; margin: 0; padding: 0 1rem .3125rem; justify-content: center; transform-origin: 50% 50%; } .mm-arm.klein b { font-size: 1.3125rem; } .mm-arm.klein::after { display: none; } .mm-wegweiser.maus .mm-arm.klein:hover b, .mm-wegweiser:not(.maus) .mm-arm.klein:focus-visible b { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.mm-wegweiser.maus .mm-arm.klein:hover, .mm-wegweiser:not(.maus) .mm-arm.klein:focus-visible { transform: rotate(var(--dreh)) translateY(-.125rem); }
+.mm-startfuss { margin-left: 6.75rem; display: flex; gap: 2rem; align-items: baseline; font-size: .9375rem; font-weight: 500; color: var(--pergament); text-shadow: 0 1px .125rem #0a0603, 0 0 .5rem #0a0603; }
+.mm-startfuss .taste, .mm-fuss .taste { text-shadow: none; }
+.mm-start > .mm-stand { position: fixed; right: max(1rem, 2vw); bottom: max(.85rem, 2vh); z-index: 4; padding: .2rem .55rem; border-radius: .1875rem; font: 600 .8125rem/1.3 var(--schrift); font-variant-numeric: tabular-nums lining-nums; color: rgba(236, 223, 196, .68); background: rgba(18, 13, 9, .55); box-shadow: inset 0 0 0 1px rgba(236, 223, 196, .14); text-shadow: 0 1px 2px #0a0603; user-select: text; -webkit-user-select: text; transition: color var(--kurz); }
+.mm-start > .mm-stand:hover { color: var(--pergament-hell); }
+
+/* ---------- Rahmen der Unterseiten: Balken oben, Leiste unten ---------- */
+.mm-kopfzeichen { flex: none; line-height: 0; margin-right: -.72rem; }
+.mm-kopfzeichen > svg { width: 3.125rem; height: 3.125rem; filter: drop-shadow(0 .15rem .125rem #160d08); }
+.mm-rahmen { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 5.5rem 1fr 4.5rem; }
+.mm-kopf { position: relative; z-index: 2; display: flex; align-items: center; gap: 1.5rem; padding: 0 3rem .625rem 1.5rem; isolation: isolate; } .mm-kopf h1 { font-size: 2.75rem; color: #f6e7c8; text-shadow: 0 .125rem .125rem rgba(12, 6, 2, .85); white-space: nowrap; } .mm-kopf .mm-unter { color: #cdb48a; font-size: 1.125rem; font-weight: 500; margin: .875rem 0 0 -.25rem; text-shadow: 0 1px .125rem #0a0603; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mm-kopf .mm-luft { flex: 1; }
+.mm-zurueck { position: relative; isolation: isolate; flex: none; width: 9.25rem; height: 3.25rem; padding: 0 1rem .3125rem 2.5rem; color: #f6ead0; font: 600 1.3125rem/1 var(--schrift-titel); text-shadow: 0 .125rem .125rem rgba(14, 7, 2, .85); transition: transform var(--mittel), filter var(--kurz); } .mm-zurueck:hover, .mm-zurueck:focus-visible { transform: translateX(-.25rem); filter: brightness(1.15); color: var(--gold-hell); outline-offset: .25rem; }
+.mm-fuss { position: relative; z-index: 2; display: flex; align-items: center; gap: .875rem; padding: .625rem 3rem 0; isolation: isolate; } .mm-fuss .mm-tasten { flex: 1; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .9375rem; color: #cdb48a; font-weight: 500; } .mm-fuss .mm-tasten > span { white-space: nowrap; }
+.mm-leib { position: relative; min-height: 0; isolation: isolate; }
+
+/* ---------- Bedienelemente des Menüs ---------- */
+.mm-schieber { display: grid; grid-template-columns: 1fr 4.25rem; align-items: center; gap: .875rem; } .mm-schieber output { text-align: right; }
+.mm-blatt { display: inline-grid; grid-template-columns: 1.875rem 1fr 1.875rem; align-items: center; min-height: 2.25rem; border-radius: .25rem; background: var(--mulde); box-shadow: inset 0 .125rem .25rem rgba(5, 3, 1, .5), 0 1px 0 var(--mulde-kante); cursor: default; } .mm-blatt > b { text-align: center; font-weight: 700; line-height: 1.1; padding: 0 .125rem .125rem; overflow: hidden; text-overflow: ellipsis; } .mm-blatt > button { display: grid; place-items: center; height: 2rem; color: var(--text-leise); border-radius: .1875rem; } .mm-blatt > button:hover { color: var(--text); background: rgba(236, 223, 196, .12); }
+.mm-frage { position: absolute; } .mm-zettel { width: min(34rem, 90vw); text-align: center; } .mm-zettel h2 { font-size: 2.125rem; color: var(--zinnober-dunkel); margin-bottom: .5rem; } .mm-zettel p { font-size: 1.1875rem; } .mm-knoepfe { display: flex; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
+
+/* ---------- Kampagne ---------- */
+.mm kbd { font-family: inherit; }
+.mm-tafelbild { position: absolute; inset: 0; isolation: isolate; } .mm-stationen { position: absolute; inset: 0; }
+.mm-station { position: absolute; outline-offset: 0; } .mm-marke { position: absolute; isolation: isolate; left: var(--mx); top: var(--my); margin: -1.3125rem 0 0 -1.3125rem; width: 2.625rem; height: 2.625rem; display: grid; place-items: center; font: 700 1.375rem/1 var(--schrift-titel); color: #2a1a08; padding-bottom: .0625rem; transition: transform var(--mittel); } .mm-station.zweite .mm-marke { left: auto; right: var(--mx); margin: -1.3125rem -1.3125rem 0 0; }
+.mm-station.fertig .mm-marke { color: #ffe3c8; } .mm-station.zu .mm-marke { color: #d6d9db; } .mm-station:hover .mm-marke { transform: scale(1.12); } .mm-station:focus-visible { outline: none; } .mm-station.an .mm-marke { transform: translate(-.5625rem, 0) scale(1.3); } .mm-station:focus-visible .mm-marke { transform: translate(-.625rem, 0) scale(1.38); }
+.mm-station.an .mm-marke::before { content: ''; position: absolute; inset: -.3125rem; border-radius: 50%; border: .1875rem solid var(--gold-hell); box-shadow: 0 0 0 1px #2a1a08, inset 0 0 0 1px #2a1a08, 0 0 1rem rgba(255, 220, 130, .8); }
+.mm-station.an:not(.still)::before { content: ''; position: absolute; left: 50%; top: -1.75rem; width: 1.75rem; height: 1.5rem; margin-left: -.875rem; background: linear-gradient(#a63c30, #7c281f); clip-path: polygon(30% 0, 70% 0, 70% 45%, 100% 45%, 50% 100%, 0 45%, 30% 45%); filter: drop-shadow(0 0 .0625rem #2a1a08); animation: mm-wink 1.1s ease-in-out infinite alternate; } @keyframes mm-wink { from { transform: translateY(-.25rem) } to { transform: translateY(.1875rem) } }
+.mm-wimpel { position: absolute; left: 1.5rem; top: -.75rem; display: flex; gap: .5rem; } .mm-kapitel { position: relative; isolation: isolate; width: 8.75rem; min-height: 7.5rem; display: grid; justify-items: center; align-content: start; gap: .125rem; padding: 1.8125rem .625rem 2rem; color: #fbeed3; text-align: center; text-shadow: 0 1px .125rem rgba(20, 8, 2, .75); transition: transform var(--mittel), filter var(--kurz); transform: translateY(-1rem); }
+.mm-kapitel small { font-size: .8438rem; font-weight: 700; color: #f3d79f; } .mm-kapitel b { font: 600 1.3125rem/1.02 var(--schrift-titel); text-wrap: balance; } .mm-kapitel > span { font-size: .8438rem; font-weight: 500; opacity: .92; } .mm-kapitel:hover, .mm-kapitel:focus-visible { transform: translateY(-.5rem); outline: none; } .mm-kapitel:focus-visible b { text-decoration: underline; text-decoration-color: var(--gold-hell); text-underline-offset: .15em; } .mm-kapitel[aria-selected='true'] { transform: none; } .mm-kapitel.zu { color: #cfc6b6; } .mm-kapitel.zu small { color: #b9ad97; }
+.mm-briefplatz { position: absolute; right: 1.75rem; top: 1rem; bottom: 1rem; width: 28rem; }
+
+/* ---------- Auftragsbrief ---------- */
+.mm-brief { position: relative; isolation: isolate; height: 100%; display: flex; flex-direction: column; color: var(--tinte); padding: 1.625rem 1.75rem 1.375rem; --text: var(--tinte); --text-leise: #6b5840; --mulde: rgba(96, 68, 32, .17); --mulde-kante: rgba(255, 252, 240, .5); --linie: rgba(74, 52, 28, .34); filter: drop-shadow(0 .5rem .75rem rgba(12, 6, 2, .5)); }
+.mm-brief > .unterzeile { color: var(--zinnober-dunkel); } .mm-brief > h2 { font-size: 2.125rem; line-height: 1; margin: .125rem 0 .625rem; padding-bottom: .5rem; border-bottom: 2px solid rgba(124, 36, 21, .55); }
+.mm-briefsub { margin: -.25rem 0 .5rem; font-style: italic; font-size: 1.0625rem; line-height: 1.25; color: #6b5840; } .mm-damals { color: var(--zinnober-dunkel); } .mm-brieftext { flex: 1; min-height: 0; padding: .125rem .375rem .5rem .125rem; font-size: 1.125rem; line-height: 1.36; } .mm-brieftext:focus-visible { outline-color: var(--zinnober); outline-offset: .125rem; } .mm-brief .rollen::-webkit-scrollbar-track { background: rgba(96, 68, 32, .2); box-shadow: none; }
+.mm-rede { display: grid; grid-template-columns: 5.125rem 1fr; gap: .875rem; margin-bottom: .75rem; } .mm-rede.ohne { grid-template-columns: 1fr; margin-top: -.25rem; } .mm-rede > .bildnis { align-self: start; } .mm-rede b { font: 600 1.25rem/1.1 var(--schrift-titel); color: var(--zinnober-dunkel); } .mm-rede p { margin: .125rem 0 0; }
+.mm-ziele h3 { font-size: 1.375rem; color: var(--zinnober-dunkel); margin: .875rem 0 .25rem; } .mm-ziele ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3125rem; } .mm-ziele li { position: relative; padding-left: 1.75rem; font-weight: 500; } .mm-ziele li::before { content: ''; position: absolute; left: .125rem; top: .25rem; width: 1rem; height: 1rem; background: rgba(255, 250, 235, .6); box-shadow: inset 0 0 0 .125rem #5a3d20; border-radius: .125rem; } .mm-ziele li.frei { color: #5a4937; } .mm-ziele li.frei::before { border-radius: 50%; }
+.mm-stufe { padding-top: .75rem; border-top: 1px solid var(--linie); } .mm-brief .wahl { display: flex; } .mm-brief .wahl > button { flex: 1; } .mm-stufenwort { text-align: center; color: var(--text-leise); margin: .375rem 0 0; font-size: 1rem; }
+.mm-gesperrt { display: flex; gap: .625rem; align-items: center; justify-content: center; font-weight: 700; color: #6b5840; padding-top: .75rem; border-top: 1px solid var(--linie); margin: 0; }
+.mm-brieffuss { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: .75rem; } .mm-erledigt { display: flex; align-items: center; gap: .5rem; line-height: 1.15; font-size: .9688rem; } .mm-erledigt b { font: 600 1.1875rem/1 var(--schrift-titel); color: var(--zinnober-dunkel); } .mm-siegelplatz { position: relative; isolation: isolate; width: 3.5rem; height: 3.5rem; flex: none; }
+
+/* ---------- Gefecht und Freies Bauen ---------- */
+/* Feldschlacht – links die Karte, rechts das Aufgebot. */
+.mm-field .mm-buch {
+  inset-inline: max(1.75rem, 50% - 51rem); grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3.125rem 4rem 3.75rem 3.5rem; gap: 7rem; grid-template-rows: minmax(0, 1fr);
+  --text: var(--tinte); --text-leise: #573d26; --fokus: #842e20;
+}
+.mm-field-land { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.25rem; text-align: center; justify-items: center; container-type: size; }
+.mm-field .mm-kartenbild { width: auto; height: min(100%, 96cqw); max-height: none; }
+.mm-field-site { position: absolute; transform: translate(.8125rem, -50%); background: #302316eb; color: var(--pergament-hell); padding: .125rem .625rem .25rem; font-weight: 700; border-radius: .1875rem; box-shadow: 0 .0625rem .125rem #30231680; }
+.mm-field-site::before { content: ''; position: absolute; right: 100%; top: 50%; transform: translateY(-50%); border: .3125rem solid transparent; border-right-color: #302316eb; }
+.mm-field-heading svg { display: block; width: 3.125rem; height: auto; }
+.mm-field h2 { font-size: 2.125rem; line-height: 1; color: var(--zinnober-dunkel); }
+.mm-field p { font-size: 1.1875rem; line-height: 1.3; }
+.mm-field-orders { display: flex; flex-direction: column; justify-content: space-evenly; gap: .25rem; }
+.mm-field h3 { margin-top: .5rem; font: 600 1.625rem/1.1 var(--schrift-titel); color: var(--zinnober-dunkel); }
+.mm-field .wahl { display: flex; padding: .2rem; background: #62441a1a; box-shadow: inset 0 0 .15rem #4021006e; gap: .25rem; }
+.mm-field .wahl > button { flex: 1; min-width: 0; border: 1px solid transparent; }
+.mm-field .wahl > button:hover { background-color: #9a53201f; color: var(--tinte); }
+.mm-field .wahl > button[aria-checked=true] { border-color: #935822; box-shadow: inset 0 0 .6rem #a6601160; background: #ecc57691; color: #682317; }
+.mm-field-size > button { font-size: 1.5rem; min-height: 2.875rem; }
+.mm-field-setting { display: flex; align-items: baseline; justify-content: space-between; }
+.mm-field-setting span { font: 500 1.125rem var(--schrift); color: #5b442e; }
+.mm-field .mm-field-terrain > button { justify-content: flex-start; font-size: 1.25rem; gap: .75rem; padding: .5rem .75rem; }
+.mm-field-terrain .mm-karte { flex: none; width: 3.125rem; height: 3.125rem; border-radius: .125rem; box-shadow: 0 0 0 1px #5a3d20, 0 1px .125rem #30231680; }
+.mm-field .mm-field-lords > button { flex-direction: column; font-size: 1.125rem; padding: .375rem .125rem; }
+.mm-field-lords .mm-svg { width: clamp(4.5rem, 10.25vh, 6.75rem); aspect-ratio: 1; overflow: hidden; border-radius: 48% 48% 3% 3%; }
+.mm-field-lords .mm-svg > svg { width: 100%; height: 100%; }
+.mm-field .mm-field-plan { min-height: 2.6em; margin-top: .5rem; }
+.mm-field .haupt { min-width: 13rem; }
+
+.mm-gefecht > .mm-leib { display: grid; grid-template-columns: 23.5rem minmax(0, 1fr) 19.5rem; gap: 1.25rem; padding: 1.125rem 1.75rem; }
+.mm-kartenplatz, .mm-regeln { position: relative; isolation: isolate; min-height: 0; color: var(--tinte); --text: var(--tinte); --text-leise: #6b5840; --mulde: rgba(96, 68, 32, .2); --mulde-kante: rgba(255, 252, 240, .5); --linie: rgba(74, 52, 28, .34); filter: drop-shadow(0 .375rem .5rem rgba(12, 6, 2, .45)); }
+.mm-kartenplatz { display: flex; flex-direction: column; padding: 1.25rem 1.25rem 1.125rem; } .mm-kartenbild { position: relative; flex: none; width: 100%; aspect-ratio: 1; max-height: 24rem; align-self: center; box-shadow: 0 0 0 .125rem #5a3d20, 0 0 0 .3125rem #c7a86c, 0 0 0 .375rem #5a3d20; background: #cdb98c; } .mm-karte { display: block; width: 100%; height: 100%; transition: opacity var(--mittel); } .mm-karte.warte { opacity: .35; }
+.mm-startmarken { position: absolute; inset: 0; pointer-events: none; } .mm-startmarke { pointer-events: auto; position: absolute; width: 1.375rem; height: 1.625rem; margin: -1.5rem 0 0 -.1875rem; } .mm-startmarke::before { content: ''; position: absolute; left: .125rem; top: 0; bottom: 0; width: .1875rem; background: #1d1208; box-shadow: 0 0 0 1px rgba(255, 250, 235, .6); } .mm-startmarke::after { content: ''; position: absolute; left: .3125rem; top: 0; width: 1.125rem; height: .9375rem; background: var(--f); clip-path: polygon(0 0, 100% 0, 78% 50%, 100% 100%, 0 100%); } .mm-startmarke.frei { opacity: .7; } .mm-startmarke.frei::after { background: rgba(255, 250, 235, .7); } .mm-startmarke:hover { transform: scale(1.2); transform-origin: 15% 100%; }
+.mm-kartenname { display: grid; grid-template-columns: 2.5rem 1fr 2.5rem; align-items: center; margin: .625rem -.375rem 0; } .mm-kartenname h2 { text-align: center; font-size: 1.75rem; } .mm-kartenplatz > p { text-align: center; margin: .125rem 0 .5rem; font-size: 1.0625rem; line-height: 1.3; } .mm-kartenangabe { display: flex; flex-wrap: wrap; justify-content: center; gap: .125rem .875rem; font-weight: 700; font-size: .9688rem; color: #6b5840; padding-bottom: .625rem; }
+.mm-kartenplatz .knopf.breit { color: var(--pergament-hell); } .mm-kartenplatz .knopf.still { color: var(--tinte); }
+.mm-plaetze { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: .75rem; min-height: 0; } .mm-plaetze.acht { grid-template-rows: repeat(4, 1fr); gap: .5rem; } .acht .mm-platz { padding: .375rem 1rem .5rem 1.625rem; gap: .75rem; } .acht .mm-platzbild .bildnis > svg { width: 5.25rem; } .acht .mm-platzname b { font-size: 1.375rem; } .acht .mm-platzleib { gap: .25rem; } .mm-platz { position: relative; isolation: isolate; min-width: 0; min-height: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; padding: .75rem 1.25rem 1rem 2.125rem; }
+.mm-platz.leer { display: grid; grid-template-columns: 1fr; place-items: center; padding: 1rem; color: #d9caa8; text-align: center; } .mm-platz.leer > span { display: grid; justify-items: center; gap: .125rem; } .mm-platz.leer b { font: 600 1.5rem/1 var(--schrift-titel); } .mm-platz.leer small { font-size: 1rem; color: #b7a583; } .mm-platz.leer:hover:not(:disabled) { color: var(--gold-hell); } .mm-platz.leer:disabled { cursor: default; opacity: 1; place-items: end center; padding-bottom: 1.125rem; } .mm-platz.leer:disabled small { color: #a7946f; } .mm-platz.wartet > :not(.mm-grund):not(.mm-raus) { opacity: .5; } .mm-platz.leer:focus-visible { outline-offset: -.375rem; }
+.mm-platzbild { position: relative; line-height: 0; transition: filter var(--kurz); } .mm-platzbild:hover { filter: brightness(1.1); } .mm-platzbild .bildnis > svg { width: 6.75rem; height: auto; } .mm-platzwappen { position: absolute; right: -.625rem; bottom: -.5rem; filter: drop-shadow(0 .125rem .1875rem rgba(10, 5, 2, .7)); }
+.mm-platzleib { display: grid; gap: .4375rem; min-width: 0; } .mm-platzname { min-width: 0; } .mm-platzname b { display: block; font: 600 1.625rem/1.02 var(--schrift-titel); color: #f6e7c8; } .mm-platzname small { display: block; font-size: 1rem; line-height: 1.2; color: #cdb48a; } .mm-platzfuss { display: grid; grid-template-columns: 1fr 2.25rem; gap: .5rem; } .mm-raus { position: absolute; right: .5rem; top: .5rem; color: #d9bf94; }
+.mm-farbe { width: 2.25rem; height: 2.25rem; border-radius: .25rem; background: var(--f); box-shadow: inset 0 .125rem 0 rgba(255, 245, 220, .35), inset 0 -.1875rem 0 rgba(10, 4, 2, .3), 0 0 0 .125rem #1a110a, 0 0 0 .1875rem rgba(255, 233, 195, .28); } .mm-farbe:hover { filter: brightness(1.15); }
+.mm-regeln { padding: 1.25rem 1.25rem 1rem; display: flex; flex-direction: column; gap: .4375rem; } .mm-regeln h3 { color: var(--zinnober-dunkel); font-size: 1.4375rem; margin-top: .625rem; } .mm-regeln h3:first-of-type { margin-top: 0; } .mm-regeln .wahl { display: flex; } .mm-regeln .wahl > button { flex: 1; padding-inline: .25rem; } .mm-regeln p { margin: 0; text-align: center; } .mm-regeln .mm-regelwort { margin-top: auto; padding: .75rem .25rem .25rem; font-style: italic; font-size: 1.0625rem; line-height: 1.3; color: #5d4a33; min-height: 5.25rem; border-top: 1px solid var(--linie); text-wrap: balance; } .mm-regeln .mm-zeile { min-height: 2.25rem; }
+.mm-zeile { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2rem; font-weight: 500; font-size: 1.0938rem; } .mm-hinweiszeile { color: #f0c98a; font-weight: 700; }
+.mm-kopf > .knopf { flex: none; }
+
+/* ---------- Burgherren-Galerie, Kartenschrank ---------- */
+.mm-galerie { width: min(84rem, calc(100vw - 3rem)); } .mm-galerieleib { display: grid; grid-template-columns: 1fr minmax(19rem, 24rem); gap: 1.25rem; } .mm-koepfe { display: grid; grid-template-columns: repeat(5, 1fr); gap: .75rem .25rem; justify-items: center; align-content: start; }
+.mm-kopfkarte { display: grid; justify-items: center; align-content: start; gap: .375rem; padding: .375rem; color: #f0dfbc; border-radius: .25rem; transition: transform var(--mittel), filter var(--kurz); } .mm-kopfkarte .bildnis > svg { width: 9.25rem; height: auto; } .mm-kopfkarte b { font: 600 1.25rem/1.05 var(--schrift-titel); text-align: center; } .mm-kopfkarte small { color: #cdb48a; font-size: .875rem; } .mm-kopfkarte.da .bildnis { filter: saturate(.55) brightness(.8); } .mm-kopfkarte:hover, .mm-kopfkarte:focus-visible { transform: translateY(-.25rem); filter: brightness(1.1); } .mm-kopfkarte:hover b, .mm-kopfkarte:focus-visible b { color: var(--gold-hell); }
+.mm-steckbrief h2 { font-size: 1.875rem; color: var(--zinnober-dunkel); } .mm-steckbrief p { font-size: 1.0938rem; margin: 0 0 .5rem; } .mm-steckbrief .mm-motto { font-style: italic; font-size: 1.1875rem; margin: .625rem 0; } .mm-zuege { display: grid; grid-template-columns: auto 1fr; gap: .3125rem .875rem; align-items: center; margin: .875rem 0 .75rem; font-weight: 500; } .mm-gefahr { display: flex; justify-content: space-between; align-items: center; font-weight: 700; } .mm-gefahr > span:last-child { display: flex; gap: .1875rem; } .mm-gefahr i { width: .875rem; height: 1rem; background: rgba(96, 68, 32, .28); clip-path: polygon(0 0, 30% 0, 30% 25%, 70% 25%, 70% 0, 100% 0, 100% 100%, 0 100%); } .mm-gefahr i.an { background: var(--zinnober); }
+.mm-blaetter { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.75rem, 1fr)); gap: .875rem; align-content: start; padding: .375rem .625rem 1rem; min-height: 0; }
+.mm-kartenblatt { display: grid; gap: .1875rem; padding: .625rem .625rem .5rem; text-align: center; color: var(--tinte); background: var(--pergament) var(--bild-pergament) 0 0 / 22.5rem auto; box-shadow: 0 .1875rem .375rem rgba(8, 4, 2, .5), inset 0 0 0 1px rgba(120, 86, 40, .55); transition: transform var(--mittel); } .mm-kartenblatt .mm-karte { width: 100%; height: auto; aspect-ratio: 1; box-shadow: 0 0 0 1px #5a3d20; } .mm-kartenblatt b { font: 600 1.25rem/1.05 var(--schrift-titel); margin-top: .25rem; } .mm-kartenblatt small { font-size: .875rem; color: #6b5840; } .mm-kartenblatt:hover, .mm-kartenblatt:focus-visible { transform: translateY(-.1875rem) rotate(-.4deg); } .mm-kartenblatt[aria-selected='true'] { box-shadow: 0 0 0 .1875rem var(--gold), 0 .1875rem .375rem rgba(8, 4, 2, .5); }
+.mm-wurf { display: grid; place-items: center; width: 100%; aspect-ratio: 1; color: #6b4a2a; background: repeating-linear-gradient(45deg, rgba(120, 86, 40, .12) 0 .375rem, transparent .375rem .75rem); box-shadow: 0 0 0 1px #5a3d20; }
+.mm-kleinkarten { flex: 1; min-height: 4.5rem; margin: .25rem -.375rem 0 -.125rem; padding: .1875rem .125rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: .4375rem; align-content: start; } .mm-kleinkarte { position: relative; aspect-ratio: 1; box-shadow: 0 0 0 1px #5a3d20, 0 .125rem .1875rem rgba(40, 22, 8, .4); transition: transform var(--kurz); } .mm-kleinkarte .mm-karte { width: 100%; height: 100%; } .mm-kleinkarte .mm-wurf { height: 100%; } .mm-kleinkarte:hover { transform: scale(1.06); z-index: 1; } .mm-kleinkarte[aria-selected='true'] { box-shadow: 0 0 0 .1875rem var(--zinnober), 0 .125rem .25rem rgba(40, 22, 8, .5); }
+.mm-neulandtafel { width: min(62rem, calc(100vw - 4rem)); } .mm-neulandleib { display: grid; grid-template-columns: 25rem 1fr; gap: 1.75rem; } .mm-neulandleib > div:first-child { text-align: center; } .mm-neulandleib h3 { font-size: 1.875rem; margin-top: 1rem; } .mm-neulandleib > div:first-child p { text-wrap: balance; } .mm-neubild { width: 24.5rem; height: 24.5rem; margin: .25rem; box-shadow: 0 0 0 .125rem #1a110a, 0 0 0 .3125rem var(--gold-dunkel), 0 0 0 .375rem #1a110a; background: #cdb98c; }
+.mm-neuland { display: flex; flex-direction: column; gap: .5rem; } .mm-neuland .mm-zeile > :last-child { width: 17rem; } .mm-neuland .mm-schieber { grid-template-columns: 1fr 5rem; gap: .625rem; } .mm-saat { display: grid; grid-template-columns: 1fr 2.75rem; gap: .5rem; } .mm-neuland .leise { margin: .25rem 0 .75rem; } .mm-neuland .knopf.gross { margin-top: auto; align-self: end; }
+
+/* ---------- Friedliche Jahre: Stundenbuch ---------- */
+.mm-frieden .mm-briefplatz { width: 27rem; }
+.mm-buch { position: absolute; isolation: isolate; left: 1.75rem; top: 1.125rem; bottom: 1.125rem; right: 30rem; display: grid; grid-template-columns: repeat(var(--n), 1fr); grid-auto-rows: 1fr; gap: 1rem 1.5rem; padding: 2.5rem 3.25rem 2.625rem 2.875rem; color: var(--tinte); } 
+.mm-blattbild { min-width: 0; min-height: 0; display: grid; grid-template-rows: 1fr auto minmax(2.5rem, auto); justify-items: center; text-align: center; transition: transform var(--mittel); } .mm-bogen { position: relative; isolation: isolate; width: 100%; max-width: 13.5rem; height: 100%; transition: filter var(--kurz); } .mm-blattbild b { font: 600 1.3125rem/1.05 var(--schrift-titel); margin-top: .5rem; text-wrap: balance; } .mm-blattbild small { font-size: 1rem; line-height: 1.15; color: #6b5840; text-wrap: balance; margin-top: .125rem; }
+.mm-blattbild:hover .mm-bogen { filter: brightness(1.06); } .mm-blattbild:hover, .mm-blattbild.an { transform: translateY(-.25rem); } .mm-blattbild:focus-visible { outline: none; } .mm-blattbild.an b, .mm-blattbild:focus-visible b { color: var(--zinnober-dunkel); } .mm-blattbild.an .mm-bogen::after { content: ''; position: absolute; inset: -.25rem; border: .1875rem solid var(--zinnober); border-radius: 50% 50% .125rem .125rem / 38% 38% .125rem .125rem; } .mm-blattbild:focus-visible .mm-bogen::after { border-color: var(--lasur); }
+.mm-bogensiegel { position: absolute; isolation: isolate; right: -.625rem; bottom: -.5rem; width: 3.25rem; height: 3.25rem; } .mm-blattbild.dran .mm-bogen::before { content: ''; position: absolute; width: 1.25rem; height: 4rem; right: 2.25rem; top: -1.5rem; background: linear-gradient(90deg, #8e2c1b, #c2452c 40%, #8e2c1b); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); z-index: 2; filter: drop-shadow(0 .125rem .125rem rgba(20, 8, 2, .5)); } .mm-blattbild { position: relative; }
+
+.mm-randscherz { position: relative; isolation: isolate; align-self: center; width: 100%; height: 9rem; opacity: .92; }
+.mm-blattwort { display: grid; justify-items: center; align-content: start; } .mm-buch.quer { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); grid-auto-flow: column; gap: 1.25rem 5rem; padding: 3.25rem 3.5rem 3.5rem 3.25rem; } .mm-buch.quer .mm-blattbild { grid-template: 1fr / 14.25rem minmax(0, 1fr); gap: 1.25rem; align-items: center; text-align: left; } .mm-buch.quer .mm-blattbild:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) 14.25rem; text-align: right; } .mm-buch.quer .mm-blattbild:nth-of-type(even) .mm-bogen { order: 2; } .mm-buch.quer .mm-bogen { max-width: none; max-height: 11.5rem; } .mm-buch.quer .mm-blattwort { justify-items: start; } .mm-buch.quer .mm-blattbild:nth-of-type(even) .mm-blattwort { justify-items: end; } .mm-buch.quer .mm-blattbild b { font-size: 1.625rem; margin: 0 0 .25rem; } .mm-buch.quer .mm-blattbild small { font-size: 1.0938rem; line-height: 1.25; } .mm-buch.quer .mm-randscherz { position: absolute; left: calc(50% - 12.5rem); bottom: 1.125rem; width: 8.5rem; height: 4.25rem; }
+/* ---------- Gegner und Gegend im Brief ---------- */
+.mm-gegenueber { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem .75rem; margin: .625rem 0 .25rem; } .mm-gegner { display: grid; grid-template-columns: 3.75rem 1fr; gap: .625rem; align-items: center; } .mm-gegner .bildnis > svg { width: 3.125rem; height: auto; } .mm-gegner b { display: block; font: 600 1.1875rem/1.05 var(--schrift-titel); } .mm-gegner small { display: block; font-size: .9688rem; line-height: 1.15; color: #6b5840; } .mm-gegner.freund small { color: #3f6425; font-weight: 700; }
+.mm-gegend { display: grid; grid-template-columns: 8.5rem 1fr; gap: .875rem; align-items: center; margin: 1rem 0 .25rem; } .mm-gegend .mm-karte { width: 8.5rem; height: 8.5rem; box-shadow: 0 0 0 .125rem #5a3d20, 0 0 0 .25rem #c7a86c; margin: .25rem; } .mm-gegend b { display: block; font: 600 1.1875rem/1.1 var(--schrift-titel); } .mm-gegend small { font-size: 1rem; line-height: 1.25; color: #6b5840; }
+
+/* ---------- Spielstände: Bilder an der Wand ---------- */
+.mm-galeriewand { position: absolute; left: 1.75rem; top: .75rem; bottom: .5rem; right: 31.25rem; display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: .5rem 1.25rem; padding: .25rem .75rem 1rem .25rem; }
+.mm-rahmenbild { display: grid; justify-items: center; align-content: start; min-width: 0; text-align: center; transform-origin: 50% .375rem; transition: transform var(--mittel), filter var(--kurz); } .mm-holzrahmen { position: relative; isolation: isolate; display: block; width: 100%; padding: 2.4375rem 1rem 1.1875rem; } .mm-standbild { position: relative; isolation: isolate; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; overflow: hidden; }
+.mm-schildchen { position: relative; isolation: isolate; display: grid; justify-items: center; min-width: 11rem; max-width: 100%; margin-top: .125rem; padding: .375rem 1.125rem .5rem; color: var(--tinte); filter: drop-shadow(0 .1875rem .1875rem rgba(8, 4, 2, .5)); } .mm-schildchen b { max-width: 100%; font: 600 1.1875rem/1.26 var(--schrift-titel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mm-schildchen small { max-width: 100%; font-size: .9375rem; line-height: 1.2; color: #6b5840; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-rahmenbild:hover { transform: rotate(-.7deg); } .mm-rahmenbild.an { filter: brightness(1.08); } .mm-rahmenbild.an b, .mm-rahmenbild:focus-visible .mm-schildchen b { color: var(--zinnober-dunkel); } .mm-rahmenbild:focus-visible { outline: none; } .mm-rahmenbild:focus-visible .mm-schildchen { outline: .125rem solid var(--gold-hell); outline-offset: .0625rem; } .mm-rahmenbild.an .mm-standbild { box-shadow: 0 0 0 .1875rem var(--gold-hell), 0 0 1.5rem rgba(255, 214, 120, .45); } .mm-standbild.frei { display: grid; place-content: center; justify-items: center; gap: .25rem; background: radial-gradient(farthest-side at 50% 40%, rgba(255, 250, 232, .55), transparent), repeating-linear-gradient(0deg, rgba(116, 88, 46, .16) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(116, 88, 46, .14) 0 1px, transparent 1px 3px), #dccba6; color: #6b4a26; } .mm-standbild.frei b { font: 600 1.375rem/1 var(--schrift-titel); }
+.mm-leerwand { grid-column: 1 / -1; justify-self: center; margin-top: 11rem; max-width: 30rem; text-align: center; } .mm-leerwand h2 { font-size: 2.25rem; color: #f0dfbc; } .mm-leerwand p { font-size: 1.1875rem; color: #cdb48a; margin: .5rem 0 1.25rem; }
+.mm-brief.mm-stand { padding-top: 1.75rem; } .mm-standsiegel { position: absolute; isolation: isolate; right: -1rem; bottom: -1.5rem; width: 3.5rem; height: 3.5rem; } .mm-standgross { position: relative; box-shadow: 0 0 0 .1875rem #5a3d20, 0 0 0 .4375rem #c7a86c, 0 0 0 .5rem #5a3d20, 0 .5rem .875rem .25rem rgba(40, 22, 8, .35); margin: 0 .5rem 1.375rem; } .mm-stand > h2 { font-size: 1.875rem; line-height: 1.05; } .mm-stand > .unterzeile { margin-bottom: .25rem; }
+.mm-angaben { display: grid; grid-template-columns: 7rem 1fr; gap: .3125rem .75rem; margin: .5rem 0 0; font-size: 1.125rem; } .mm-angaben dt { color: #6b5840; font-weight: 500; } .mm-angaben dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; } .mm-namensfeld { display: grid; gap: .375rem; font-weight: 700; margin-bottom: .5rem; } .mm-namensfeld .feld { font-size: 1.1875rem; }
+.mm-brief .knopf.still { color: #5a4937; } .mm-brief .knopf.still:hover { color: var(--zinnober-dunkel); }
+.mm-melde { position: absolute; left: 50%; bottom: 6rem; transform: translateX(-50%); padding: .625rem 1.5rem .75rem; font-weight: 700; font-size: 1.125rem; color: var(--tinte); isolation: isolate; pointer-events: none; filter: drop-shadow(0 .375rem .5rem rgba(10, 5, 2, .6)); max-width: 40rem; text-align: center; }
+
+/* ---------- Einstellungen ---------- */
+.mm-einstellungen > .mm-leib { display: grid; grid-template-columns: 16rem minmax(0, 70rem); justify-content: center; gap: 1.5rem; padding: 1.125rem 1.75rem; }
+.mm-reiterbretter { display: grid; align-content: start; gap: .625rem; padding-top: 1.25rem; } .mm-reiter { position: relative; isolation: isolate; height: 3.875rem; padding: 0 2rem .3125rem 2.25rem; text-align: left; color: #f0dfbc; font: 600 1.5625rem/1 var(--schrift-titel); text-shadow: 0 .125rem .125rem rgba(14, 7, 2, .85); transition: transform var(--mittel), filter var(--kurz); } .mm-reiter:hover { filter: brightness(1.12); } .mm-reiter[aria-selected='true'] { transform: translateX(.875rem); color: var(--gold-hell); filter: brightness(1.18); } .mm-reiter:focus-visible { outline: none; } .mm-reiter:focus-visible::before { content: ''; position: absolute; left: -.875rem; top: 50%; width: 1.25rem; height: 1.125rem; margin-top: -.6875rem; background: var(--gold); clip-path: polygon(0 0, 62% 0, 100% 50%, 62% 100%, 0 100%, 34% 50%); }
+.mm-merkplatz { position: relative; isolation: isolate; min-height: 0; display: grid; padding: 1.5rem 1.25rem 1.5rem 2rem; color: var(--tinte); --text: var(--tinte); --text-leise: #6b5840; --mulde: rgba(96, 68, 32, .2); --mulde-kante: rgba(255, 252, 240, .5); --linie: rgba(74, 52, 28, .34); filter: drop-shadow(0 .5rem .75rem rgba(12, 6, 2, .5)); } .mm-merkblatt { min-height: 0; padding-right: 1rem; } .mm-merkplatz .rollen::-webkit-scrollbar-track { background: rgba(96, 68, 32, .2); box-shadow: none; }
+.mm-einst { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; align-items: center; gap: 2rem; min-height: 4.5rem; padding: .5rem 0; border-bottom: 1px solid var(--linie); } .mm-einst:last-child { border: 0; } .mm-einst b { display: block; font: 600 1.375rem/1.15 var(--schrift-titel); } .mm-einst small { display: block; font-size: 1.0625rem; line-height: 1.3; color: #6b5840; text-wrap: pretty; } .mm-einst > :last-child { justify-self: stretch; } .mm-einst > .schalter, .mm-einst > .knopf { justify-self: end; } .mm-einst .wahl { display: flex; } .mm-einst .wahl > button { flex: 1; }
+.mm-tastentafel { columns: 3; column-gap: 2.25rem; } .mm-tastentafel section { break-inside: avoid; margin-bottom: 1.5rem; } .mm-tastentafel h3 { font-size: 1.5rem; color: var(--zinnober-dunkel); margin-bottom: .375rem; } .mm-tastentafel dl { display: grid; grid-template-columns: 8.75rem 1fr; gap: .5rem .75rem; margin: 0; align-items: center; font-size: 1.0938rem; } .mm-tastentafel dt { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; } .mm-tastentafel dt i { font-style: normal; color: #6b5840; font-size: 1rem; } .mm-tastentafel dd { margin: 0; line-height: 1.15; }
+.mm-probelauf { position: absolute; left: 50%; bottom: 3rem; transform: translateX(-50%); padding: .75rem 2rem 1rem; text-align: center; background: rgba(20, 12, 6, .82); color: #f0dfbc; border: .125rem solid var(--gold-dunkel); } .mm-probelauf b { font: 600 1.5rem/1.1 var(--schrift-titel); color: var(--gold-hell); } .mm-probelauf p { margin: .25rem 0 0; font-size: 1.125rem; }
+.mm-zettel .tabelle { width: 100%; text-align: left; margin: .5rem 0; } .mm-zettel .r { text-align: right; }
+
+/* ---------- Handbuch ---------- */
+.mm-laschen { position: absolute; left: 1rem; top: 3.5rem; width: 10.5rem; display: grid; gap: .5rem; z-index: 0; } .mm-lasche { position: relative; isolation: isolate; height: 3.5rem; margin-left: 1.25rem; padding: 0 1rem .25rem 1.25rem; text-align: left; color: #fbeed3; font: 600 1.3125rem/1 var(--schrift-titel); text-shadow: 0 1px .125rem rgba(20, 8, 2, .8); transition: margin var(--mittel), filter var(--kurz); } .mm-lasche:hover { filter: brightness(1.12); margin-left: .75rem; } .mm-lasche[aria-selected='true'] { margin-left: 0; } .mm-lasche:focus-visible { outline: none; text-decoration: underline; text-decoration-color: var(--gold-hell); text-decoration-thickness: .125rem; text-underline-offset: .2em; }
+.mm-handbuchseiten { position: absolute; isolation: isolate; left: 9.75rem; right: 1.5rem; top: 1.125rem; bottom: 1.125rem; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; color: var(--tinte); --text: var(--tinte); --text-leise: #6b5840; --mulde: rgba(96, 68, 32, .2); --mulde-kante: rgba(255, 252, 240, .5); --linie: rgba(74, 52, 28, .34); } .mm-handbuchseiten .rollen::-webkit-scrollbar-track { background: rgba(96, 68, 32, .2); box-shadow: none; }
+.mm-linkeseite { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: .75rem; padding: 2.5rem 2.25rem 2.5rem 3rem; } .mm-suchzeile .feld { width: 100%; font-size: 1.125rem; } .mm-verzeichnis { min-height: 0; padding: .125rem .5rem 1.5rem .25rem; } .mm-verzeichnis h3 { font-size: 1.5rem; color: var(--zinnober-dunkel); margin: 1rem 0 .375rem; } .mm-verzeichnis h3:first-child { margin-top: 0; }
+.mm-inhalt { display: grid; gap: .0625rem; } .mm-inhaltszeile { display: grid; grid-template-columns: 2.75rem auto 1fr auto; align-items: baseline; gap: .375rem; padding: .3125rem .375rem .375rem; text-align: left; font-size: 1.1875rem; border-radius: .1875rem; } .mm-inhaltszeile i { font: 700 1rem/1 var(--schrift); font-style: normal; letter-spacing: .02em; color: var(--zinnober-dunkel); } .mm-inhaltszeile b { font: 600 1.3125rem/1.1 var(--schrift-titel); } .mm-inhaltszeile > span { border-bottom: .125rem dotted rgba(74, 52, 28, .45); transform: translateY(-.25rem); } .mm-inhaltszeile small { font-size: 1rem; color: #6b5840; font-variant-numeric: tabular-nums; } .mm-inhaltszeile:hover, .mm-inhaltszeile.an { background: rgba(178, 58, 36, .1); } .mm-inhaltszeile.an b { color: var(--zinnober-dunkel); }
+.mm-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: .25rem; } .mm-kachel { display: grid; justify-items: center; align-content: start; gap: .1875rem; padding: .4375rem .125rem .375rem; font-weight: 500; font-size: .9688rem; line-height: 1.08; text-align: center; border-radius: .25rem; hyphens: auto; min-width: 0; } .mm-kachel > span:last-child { max-width: 100%; overflow-wrap: break-word; } .mm-kachel:hover { background: rgba(178, 58, 36, .1); } .mm-kachel.an { background: rgba(178, 58, 36, .15); color: var(--zinnober-dunkel); }
+.mm-kachel:is([data-k^="v:"], [data-k^="e:"]) > span:last-child { hyphens: manual; overflow-wrap: anywhere; text-wrap: balance; }
+.mm-kb { display: block; flex: none; width: var(--g); height: var(--g); line-height: 0; } .mm-kb > svg { width: 100%; height: 100%; }
+.mm-kb.mm-bildnis { overflow: hidden; border-radius: .125rem; box-shadow: 0 0 0 .0625rem #b68b45, 0 0 0 .125rem #513517; }
+.mm-artikelseite { min-height: 0; margin: 2.25rem 2.75rem 2rem 1.75rem; padding: .125rem .75rem 2rem .75rem; outline-offset: .125rem; } .mm-artikel { font-size: 1.1563rem; line-height: 1.42; } .mm-artikel p { margin: 0 0 .75rem; text-wrap: pretty; } .mm-artikel h3 { font-size: 1.4375rem; color: var(--zinnober-dunkel); margin: 1.125rem 0 .375rem; }
+.mm-artikelkopf { display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; align-items: end; border-bottom: 2px solid rgba(124, 36, 21, .55); padding-bottom: .5rem; margin-bottom: .875rem; } .mm-artikelkopf .unterzeile { color: var(--zinnober-dunkel); } .mm-artikelkopf h2 { font-size: 2.375rem; line-height: 1; } .mm-artikelbild { display: block; padding: .25rem; } .mm-artikelkopf.lord { align-items: center; } .mm-artikelkopf .mm-motto { font-style: italic; font-size: 1.1875rem; margin: .625rem 0 0; } .mm-lordbild { position: relative; line-height: 0; } .mm-lordbild .bildnis > svg { width: 7.75rem; height: auto; } .mm-lordbild > .mm-svg { position: absolute; left: -1.125rem; bottom: -.5rem; filter: drop-shadow(0 .125rem .1875rem rgba(10, 5, 2, .6)); }
+.mm-artikel .mm-rand { font-style: italic; color: #6b5840; padding-left: .875rem; border-left: .1875rem solid rgba(178, 58, 36, .5); } .mm-rat b { color: var(--zinnober-dunkel); }
+.mm-daten { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem .75rem; margin: .5rem 0 0; } .mm-daten dt { color: #6b5840; font-weight: 500; } .mm-daten dd { margin: 0; font-weight: 700; } .mm-preis { display: inline-flex; flex-wrap: wrap; gap: .125rem .75rem; vertical-align: middle; } .mm-preis > span { display: inline-flex; align-items: center; gap: .25rem; line-height: 1; } .mm-preis svg { width: 1.625rem; height: 1.625rem; }
+.mm-verweise { display: flex; flex-wrap: wrap; gap: .375rem; } .mm-verweis { display: inline-flex; align-items: center; gap: .375rem; padding: .1875rem .625rem .25rem .375rem; font-weight: 700; font-size: 1.0313rem; background: rgba(255, 250, 235, .5); box-shadow: inset 0 0 0 1px rgba(90, 61, 32, .5); border-radius: .1875rem; } .mm-verweis:hover { background: rgba(217, 164, 65, .45); }
+.mm-band { display: flex; flex-wrap: wrap; align-items: center; row-gap: .375rem; padding: .625rem .25rem; margin: .25rem 0 .75rem; border-block: 1px solid var(--linie); } .mm-glied { display: grid; justify-items: center; gap: .125rem; width: 5.375rem; font-weight: 700; font-size: .9375rem; line-height: 1.05; text-align: center; padding: .1875rem 0; border-radius: .25rem; } button.mm-glied:hover { background: rgba(178, 58, 36, .1); } .mm-glied.ich { background: rgba(217, 164, 65, .34); box-shadow: inset 0 0 0 1px rgba(122, 74, 18, .55); } .mm-glied.leute { width: max-content; min-width: 5.375rem; } .mm-glied.leute > span:first-child { display: flex; gap: .375rem; } .mm-pfeil { position: relative; display: flex; justify-content: center; align-items: center; gap: .125rem; width: 3.75rem; padding: 0 .5rem .8125rem 0; font-size: 1rem; line-height: 1; font-variant-numeric: tabular-nums; } .mm-pfeil svg { display: block; width: 1.75rem; height: 1.75rem; } .mm-pfeil::after { content: ''; position: absolute; left: .1875rem; right: .1875rem; bottom: .125rem; height: .625rem; background: #7c2415; clip-path: polygon(0 36%, 72% 36%, 72% 0, 100% 50%, 72% 100%, 72% 64%, 0 64%); } .mm-pfeil.leer { height: 1rem; }
+.mm-werte { display: grid; grid-template-columns: 8.25rem 1fr 3.25rem; gap: .3125rem .75rem; align-items: center; margin: .25rem 0 .75rem; } .mm-werte > b { text-align: right; } .mm-wirkung { display: grid; grid-template-columns: repeat(5, 1fr); gap: .375rem; } .mm-wirkung > div { display: grid; justify-items: center; padding: .3125rem 0 .375rem; line-height: 1.1; background: rgba(96, 68, 32, .14); border-radius: .1875rem; } .mm-wirkung b { font-size: 1.25rem; } .mm-wirkung span { font-size: .9688rem; color: #6b5840; } .mm-wirkung .gut b { color: #3f6425; } .mm-wirkung .mau b { color: #8e2c1b; }
+
+/* ---------- Dein Wappen ---------- */
+.mm-wappenmaler > .mm-leib { display: grid; grid-template-columns: 26rem minmax(0, 56rem); justify-content: center; gap: 2.5rem; padding: 0 1.75rem 1.125rem; } .mm-wappenseite { position: relative; } .mm-wappentuch { position: absolute; isolation: isolate; inset: -.75rem 1rem 3.5rem; display: grid; justify-items: center; align-content: start; padding: 6.5rem 1rem 4rem; color: #fff4d8; text-align: center; text-shadow: 0 .125rem .1875rem rgba(16, 6, 2, .75); filter: drop-shadow(0 .75rem 1rem rgba(8, 4, 2, .6)); } .mm-wappentuch > b { font: 600 2.75rem/1 var(--schrift-titel); margin-top: 1.5rem; overflow-wrap: anywhere; } .mm-wappentuch > small { font-size: 1.1875rem; font-weight: 500; color: #f3dfb4; } .mm-wappenschild { line-height: 0; } .mm-wappenschild > svg { width: 17rem; height: auto; filter: drop-shadow(0 .5rem .5rem rgba(10, 4, 2, .5)); }
+.mm-wappenbild { position: absolute; right: -.75rem; bottom: .5rem; line-height: 0; transform: rotate(1.6deg); filter: drop-shadow(0 .5rem .625rem rgba(8, 4, 2, .65)); } .mm-wappenbild > .bildnis > svg { width: 7.75rem; height: auto; }
+.mm-wappenbrief { margin-top: 1.125rem; } .mm-wappenbrief h3 { font-size: 1.375rem; color: var(--zinnober-dunkel); margin-bottom: .375rem; } .mm-wappenbrief .mm-merkblatt { display: flex; flex-direction: column; gap: 1.375rem; } .mm-namenzeile { display: grid; grid-template-columns: 1fr auto; gap: 1rem; } .mm-namenzeile .feld { font: 600 1.5rem/1.2 var(--schrift-titel); }
+.mm-tinkturen { display: flex; gap: .625rem; padding: .25rem .375rem; } .mm-tinkturen .mm-farbe[aria-checked='true'] { box-shadow: inset 0 .125rem 0 rgba(255, 245, 220, .35), inset 0 -.1875rem 0 rgba(10, 4, 2, .3), 0 0 0 .125rem #1a110a, 0 0 0 .3125rem var(--gold), 0 0 0 .375rem #5a3d20; }
+.mm-schilde { display: flex; flex-wrap: wrap; gap: .25rem; } .mm-schildwahl { width: 4.3125rem; height: 4.5rem; display: grid; place-items: center; border-radius: .25rem; } .mm-schildwahl > span { width: 3.25rem; } .mm-schildwahl svg { width: 100%; height: auto; } .mm-schildwahl:hover { background: rgba(178, 58, 36, .12); } .mm-schildwahl[aria-checked='true'] { background: rgba(217, 164, 65, .45); box-shadow: inset 0 0 0 .125rem #96661c; }
+.mm-dreierlei { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; } .mm-dreierlei .mm-tinkturen { gap: .5rem; } .mm-dreierlei .mm-farbe { width: 1.75rem; height: 1.875rem; } .mm-dreierlei .aus { opacity: .4; } .mm-herold { margin-top: auto; padding-top: .75rem; border-top: 1px solid var(--linie); } .mm-herold b { font: 600 1.1875rem/1 var(--schrift-titel); color: var(--zinnober-dunkel); } .mm-herold p { margin: .1875rem 0 0; font-style: italic; font-size: 1.1875rem; min-height: 1.4em; }
+
+/* ---------- Mitwirkende: Steintafel ---------- */
+.mm-credits > .mm-leib { display: grid; place-items: center; padding: .75rem 1.75rem; } .mm-steintafel { position: relative; isolation: isolate; width: min(84rem, 100%); height: 100%; max-height: 52rem; min-height: 0; padding: 3.25rem 4.25rem 3rem; color: #40362a; text-shadow: .0625rem .09375rem 0 rgba(255, 250, 236, .62); } .mm-steinspalten { height: 100%; display: grid; grid-template-columns: 22.5rem minmax(0, 1fr); gap: 3.25rem; align-content: start; outline: 0; } .mm-steinspalten.rollen { scrollbar-gutter: auto; margin-right: -1.5rem; padding-right: 1.5rem; } .mm-steinspalten.rollen::-webkit-scrollbar-track { background: rgba(64, 54, 42, .14); box-shadow: none; } .mm-werkzeuge { columns: 2; column-gap: 2.25rem; } .mm-sonst { break-inside: avoid; padding-top: .75rem; } .mm-steintafel h2 { font-size: 2.125rem; color: #362c20; margin-bottom: .875rem; } .mm-steintafel section > h2:not(:first-child) { margin-top: 1.75rem; }
+.mm-bauleute { display: grid; gap: .75rem; margin: 0; } .mm-bauleute > div { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: .875rem; align-items: center; } .mm-bauleute > div > span { grid-row: 1 / 3; } .mm-bauleute svg { width: 2.75rem; height: 2.75rem; filter: drop-shadow(.0625rem .09375rem 0 rgba(255, 250, 236, .8)); opacity: .82; } .mm-bauleute dt { font: 600 1.3125rem/1.1 var(--schrift-titel); align-self: end; } .mm-bauleute dd { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.2; align-self: start; } .mm-werkzeug { display: grid; margin-bottom: .75rem; break-inside: avoid; overflow-wrap: anywhere; } .mm-werkzeug b { font: 600 1.3125rem/1.1 var(--schrift-titel); } .mm-werkzeug span, .mm-steintafel p { font-size: 1.0625rem; font-weight: 500; line-height: 1.25; } .mm-werkzeug small { font-size: .9375rem; color: #5f523e; font-weight: 500; } .mm-steintafel p { margin: 0 0 .75rem; text-wrap: pretty; }
+
+/* ---------- Handbuch: Belagerung im Bild und Haltetafel ---------- */
+.mm-sturm { position: relative; isolation: isolate; width: 100%; aspect-ratio: 620 / 300; margin: .25rem 0 1rem; box-shadow: 0 .25rem .625rem rgba(60, 36, 12, .4); } .mm-sturm > :is(span, button) { position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: baseline; gap: .3125rem; padding: .0625rem .5rem .125rem; background: #f4e8cb; color: #2a1c10; border: .0625rem solid #1d1712; border-radius: .125rem; box-shadow: 0 .125rem .1875rem rgba(20, 10, 4, .45); font: 600 1rem/1.15 var(--schrift-titel); white-space: nowrap; } .mm-sturm b { font-family: var(--schrift); color: var(--zinnober); font-weight: 800; }
+.mm-sturm.mm-reihe { aspect-ratio: 696 / 290; } .mm-reihe.mauern { aspect-ratio: 668 / 272; margin-bottom: .375rem; } .mm-reihe > button { cursor: pointer; font-size: .875rem; padding: 0 .3125rem .0625rem; gap: .25rem; } .mm-reihe > button:hover { background: #fff6de; color: var(--zinnober-dunkel); } .mm-legende { margin: 0 0 .875rem; font-size: .875rem; }
+.mm-haltetafel { width: 100%; border-collapse: collapse; margin: .25rem 0 .5rem; } .mm-haltetafel th { padding: .125rem; font-weight: 700; } .mm-haltetafel thead button { display: grid; justify-items: center; gap: .125rem; margin: auto; padding: .125rem .5rem; font-weight: 700; font-size: 1rem; color: var(--zinnober-dunkel); border-radius: .1875rem; } .mm-haltetafel thead button:hover { background: rgba(178, 58, 36, .12); } .mm-haltetafel tbody th { text-align: left; } .mm-haltetafel tbody .mm-verweis { width: 100%; justify-content: flex-start; } .mm-haltetafel td { width: 17%; text-align: center; font: 600 1.375rem/1 var(--schrift-titel); background: rgba(96, 68, 32, .12); border: .125rem solid transparent; background-clip: padding-box; } .mm-haltetafel td.gut { color: #35561f; background-color: rgba(95, 138, 58, .24); } .mm-haltetafel td.mau { color: #8e2c1b; background-color: rgba(178, 58, 36, .17); }
+.mm-wirkung.vier { grid-template-columns: repeat(4, 1fr); } .mm-wirkung.fuenf > div { padding-inline: .25rem; text-align: center; } .mm-wirkung.fuenf span { font-size: .875rem; }
+
+/* Rast in der Partie: hier gilt die Oberflächengröße des Spielers, darum richten sich die Schilder zusätzlich nach der Fensterhöhe */
+.mm-start.pause { padding-top: min(1.75rem, 3vh); } .mm-start.pause h1 { font-size: min(4.5rem, 10vh); } .pause .mm-wegweiser { gap: min(.5rem, .7vh); padding-top: min(2.375rem, 4.4vh); } .pause .mm-arm { min-height: min(4.375rem, 7.2vh); } .pause .mm-arm.haupt { min-height: min(4.875rem, 8.2vh); } .pause .mm-arm b { font-size: min(2rem, 3.6vh); } .pause .mm-arm small { font-size: min(1.0313rem, 1.9vh); } .pause .mm-arm.haupt b { font-size: min(2.3125rem, 4.7vh); }
+
+/* Verweise im Fließtext des Handbuchs */
+.mm-wort { display: inline; padding: 0; color: var(--zinnober-dunkel); font: inherit; font-weight: 600; text-decoration: underline dotted from-font; text-underline-offset: .1875em; cursor: pointer; } .mm-wort:hover, .mm-wort:focus-visible { color: var(--zinnober); text-decoration-style: solid; }
+
+/* Rollfelder laufen unten sanft aus, und oben, sobald gerollt ist (.gerollt setzt menu.js). Der Fokusring liegt innen, außen schnitte ihn die Maske weg. */
+.mm .rollen { --o: 0rem; mask-image: linear-gradient(transparent, #000 var(--o), #000 calc(100% - 1.75rem), transparent); padding-bottom: 1.875rem; } .mm .rollen.gerollt { --o: 1.5rem; } .mm .rollen:focus-visible { outline-offset: -.1875rem; }
+.mm-brieftext.rollen { margin-left: -.625rem; padding-left: .75rem; }
+/* Kleine Schilder unter der Rast: Fotomodus, Zeitraffer, Verschicken */
+.mm-start.pause .mm-arm.klein { min-height: min(2.75rem, 5.6vh); } .mm-start.pause .mm-arm.klein b { font-size: min(1.3125rem, 2.9vh); }
+/* Die sieben Bretter der Rast verteilen sich gleichmäßig am Pfosten. */
+.mm-start.pause .mm-wegweiser:not(:has(.mm-kleine)) {
+  grid-auto-rows: minmax(0, 1fr);
+  max-height: 42rem;
+  gap: min(.5rem, .75vh);
+}
+.mm-start.pause .mm-wegweiser:not(:has(.mm-kleine)) .mm-arm { min-height: 0; }
+.mm-start.pause .mm-startfuss { margin-top: .65rem; }
+/* Der Wegweiser verteilt die freie Höhe auf die großen Tafeln. Unten hängen zwei Reihen mit je drei kleinen Schildern. */
+.mm-start .mm-armtext { min-width: 0; }
+.mm-start .mm-arm small { overflow: hidden; text-overflow: ellipsis; }
+.mm-start .mm-startfuss { font-size: max(12px, .9375rem); }
+.mm-start:not(.pause) {
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-block: min(1.75rem, 2.8vh) min(1.75rem, 2.8vh);
+  --abstand: min(.5rem, .68vh);
+  --schildbreite: max(30rem, min(338px, 91vw));
+}
+.mm-start:not(.pause) .mm-wegweiser {
+  min-height: 0; grid-template-rows: repeat(7, minmax(0, 1fr)) auto;
+  gap: var(--abstand); padding-top: min(2.375rem, 3.4vh);
+}
+.mm-start:not(.pause) .mm-wegweiser:has(.mm-weiter .mm-arm) {
+  grid-template-rows: minmax(0, 1.08fr) repeat(7, minmax(0, 1fr)) auto;
+}
+.mm-start:not(.pause) .mm-arm { min-height: 0; }
+.mm-start:not(.pause) .mm-arm:not(.klein, .haupt) { width: calc(var(--schildbreite) - var(--lang) * .6); }
+.mm-start:not(.pause) .mm-arm:not(.klein) b { font-size: max(17px, min(2.2rem, 3.55vh)); }
+.mm-start:not(.pause) .mm-arm.haupt b { font-size: max(18px, min(2.375rem, 3.75vh)); }
+.mm-start:not(.pause) .mm-arm small { font-size: max(12px, min(1.125rem, 1.86vh)); }
+.mm-start:not(.pause) .mm-kleine {
+  /* Die Nieten lassen auch langen Namen am Rand Platz. */
+  margin-left: .35rem; width: var(--schildbreite);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, max(22px, min(3.25rem, 5.4vh)));
+  gap: var(--abstand); margin-top: var(--abstand);
+}
+.mm-start:not(.pause) .mm-arm.klein b { font-size: max(14px, min(1.27rem, 2.2vh)); }
+.mm-start > .mm-dev {
+  position: absolute; right: max(1.5rem, 2vw); top: 2vh;
+  display: flex; align-items: center; gap: .55em; padding: .35em .7em;
+  font: 500 clamp(13px, .94rem, 21px)/1 var(--schrift);
+  color: #f7e9c8; background: rgba(20,14,9,.72); border: 1px solid rgba(237,195,106,.28); border-radius: .15rem;
+  cursor: pointer; user-select: none;
+  transition: background-color var(--kurz), border-color var(--kurz), color var(--kurz);
+}
+.mm-start > .mm-dev:hover, .mm-start > .mm-dev:focus-visible {
+  background: rgba(42,28,16,.88); border-color: rgba(237,195,106,.7); color: #ffe8ad;
+}
+.mm-dev .taste { font-size: .92em; min-width: 1.5em; }
+body:has(.mm-dev) .bauhuette[data-wo='start'] .bh-rand { top: max(42px, 3.6rem); }
+
+@media (max-height: 820px), (max-width: 1000px) {
+  .mm-start:not(.pause) { padding-block: 1.6vh; }
+  .mm-start:not(.pause) .mm-wegweiser { padding-top: 2.5vh; }
+  .mm-start:not(.pause) .mm-arm:not(.klein) { padding-block: 0 .25rem; }
+  .mm-start:not(.pause) .mm-arm.haupt { min-width: var(--schildbreite); }
+  .mm-start:not(.pause) .mm-arm.klein { padding-inline: .5rem; }
+}
+@media (max-height: 610px), (max-width: 960px) {
+  .mm-start:not(.pause) .mm-arm:not(.haupt) small { display: none; }
+}
+@media (max-height: 610px) {
+  .mm-start.pause .mm-arm small { display: none; }
+  .mm-start.pause .mm-arm:not(.klein) b { font-size: max(17px, min(2rem, 3.6vh)); }
+  .mm-start.pause .mm-arm.klein b { font-size: max(14px, min(1.3125rem, 2.9vh)); }
+}
+@media (max-height: 440px) {
+  .mm-start.pause { padding-block: 1vh; }
+  .mm-start:not(.pause) .mm-arm.haupt small { display: none; }
+}
+@media (max-width: 499px) {
+  .mm-start > .mm-stand { display: none; }
+}
+@media (max-height: 319px) {
+  .mm-start:not(.pause) { grid-template-rows: 1fr; }
+  .mm-start:not(.pause):has(.mm-dev) { padding-top: 26px; }
+  .mm-start:not(.pause) .mm-startlogo { display: none; }
+}
+
+/* Wortmarke und Kapitelanfang. Nur der erste Buchstabe trägt Blattgold. */
+.mm-initiale {
+  position: relative; isolation: isolate; display: inline-grid; place-items: center;
+  color: #edc36a; text-shadow: 0 .025em #61351c, 0 -.012em #ffe6aa;
+}
+.mm-start .mm-logo { display: flex; align-items: center; gap: .055em; white-space: nowrap; }
+.mm-start .mm-initiale {
+  width: 1.09em; height: 1em; flex: none; transform: translateY(-.04em);
+  filter: drop-shadow(0 .035em .052em #1d100dc4);
+}
+.mm-start .mm-initiale > span { font-size: .78em; transform: translateY(.10em); }
+.mm-start .mm-wegzeichen {
+  position: absolute; left: calc(3.92rem - var(--lang)); top: 46%; transform: translate(-50%, -50%);
+  width: min(2.6rem, 4.2vh); aspect-ratio: 1; pointer-events: none;
+  filter: drop-shadow(0 .075rem .085rem #190900) drop-shadow(0 0 .065rem #f0c983b8);
+}
+.mm-wegzeichen > svg { display: block; width: 100%; height: 100%; }
+.mm-handbuch .mm-initiale {
+  float: left; width: 2.45em; height: 2.45em; margin: .17em .24em .02em 0;
+  font-family: var(--schrift-titel); line-height: 1; font-weight: 700;
+}
+.mm-handbuch .mm-initiale > span { font-size: 2.22em; transform: translateY(-.025em); }
+
+/* Die Köpfe behalten ihren eigenen Bildausschnitt. Der flache Bogen
+   rahmt nur das Register und die großen Bildnisse, keine kleinen Verweise. */
+.mm-handbuch .mm-kacheln:has(.mm-bildnis) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* Fünf Anführer und zehn Nachbarn. In gemischten Suchergebnissen bleibt mehr Raum für Truppennamen. */
+.mm-handbuch .mm-kacheln.nachbarn {
+  --kopf: clamp(4.05rem, min(9.55vh, 6vw), 6.1rem);
+  grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem .18rem;
+}
+.mm-handbuch .mm-kachel[data-k^="l:"] > span:last-child { text-wrap: balance; hyphens: manual; }
+.mm-handbuch .mm-kachel > .mm-bildnis {
+  width: var(--kopf, 4.05rem); height: var(--kopf, 4.05rem); margin-bottom: .18rem;
+  border-radius: 50% 50% 0 0 / 31% 31% 0 0;
+  box-shadow: 0 0 0 .1rem #c49a52, 0 0 0 .16rem #513517, 0 .17rem .24rem #52321d66;
+}
+.mm-handbuch .mm-kachel.an:has(.mm-bildnis) { background: none; font-weight: 700; }
+.mm-handbuch .mm-kachel.an > .mm-bildnis {
+  box-shadow: 0 0 0 .12rem #f1c877, 0 0 0 .31rem #932b1f;
+}
+.mm-handbuch .mm-kachel:focus-visible { outline: .14rem solid #773022; outline-offset: -.065rem; }
+.mm-handbuch .mm-kachel:has(.mm-bildnis):focus-visible {
+  outline: none; text-decoration: underline; text-underline-offset: .18em; color: var(--zinnober-dunkel);
+}
+.mm-handbuch .mm-kachel:has(.mm-bildnis):is(:hover, :focus-visible):not(.an) > .mm-bildnis {
+  box-shadow: 0 0 0 .11rem #ffecad, 0 0 0 .24rem #6d461f;
+}
+.mm-handbuch .mm-artikelkopf { align-items: center; }
+.mm-handbuch .mm-artikelkopf .unterzeile { margin-bottom: .4rem; }
+.mm-handbuch .mm-artikelkopf h2 { font-size: 2.65rem; }
+:is(.mm-handbuch, .mm-steckbrief) .mm-lordbild > .mm-svg > svg { width: 2.6rem; height: auto; }
+:is(.mm-handbuch .mm-artikelkopf, .mm-steckbrief .mm-lordbild, .mm-brief .mm-rede) .bildnis {
+  border-radius: 50% 50% 0 0 / 25% 25% 0 0; padding: .18rem;
+  background: #d7af69; box-shadow: 0 0 0 1px #432b13, 0 .15rem .35rem #45220e61;
+}
+:is(.mm-handbuch .mm-artikelkopf, .mm-steckbrief .mm-lordbild, .mm-brief .mm-rede) .bildnis > svg { border-radius: inherit; }
+:is(.mm-handbuch, .mm-steckbrief) :is(.mm-werte, .mm-zuege) .balken {
+  --b: #23486b; border-radius: 0; box-shadow: inset 0 1px 2px #64441e60;
+  background: repeating-linear-gradient(90deg, #67431838 0 1px, transparent 1px 10%), #72522230;
+}
+:is(.mm-handbuch, .mm-steckbrief) :is(.mm-werte, .mm-zuege) .balken > i { border-radius: 0; box-shadow: inset 0 .075rem #ffefba55; }
+
+/* Das gewählte Ortsschild sitzt auf dem Namen der gemalten Landtafel.
+   Seine Nummer und der Wachsfarbcode bleiben sichtbar. */
+.mm-kampagne .mm-station.an[data-ort]::before { display: none; }
+.mm-kampagne .mm-station .mm-marke {
+  --mass: min(2.625rem, var(--siegelmass)); top: var(--tor, var(--my)); z-index: 1;
+  width: var(--mass); height: var(--mass); font-size: calc(.54 * var(--mass));
+  margin: calc(-.5 * var(--mass)) 0 0 calc(-.5 * var(--mass));
+}
+.mm-kampagne .mm-station.zweite .mm-marke { margin-inline: 0 calc(-.5 * var(--mass)); }
+.mm-kampagne .mm-station.an .mm-marke { transform: translateX(-.48rem) scale(1.17); }
+.mm-kampagne .mm-station.an.zweite .mm-marke { transform: translateX(.48rem) scale(1.17); }
+.mm-kampagne .mm-station.an .mm-marke::before { inset: -.19rem; }
+.mm-kampagne .mm-station:focus-visible .mm-marke::before { border-color: #fff6bf; }
+.mm-kampagne .mm-station.an[data-ort]::after {
+  content: attr(data-ort); position: absolute; top: var(--my); left: var(--ortmitte); pointer-events: none;
+  transform: translate(-50%, -50%); width: var(--schild); padding-block: .07em;
+  font: 600 var(--schriftgrad)/1.21 var(--schrift-titel); color: #fff4d8; white-space: nowrap;
+  background: #88271b; box-shadow: 0 0 0 1px #e6bf6c, 0 0 0 2px #542818, 0 .15em .24em #5128136b;
+}
+.mm-belagerung .mm-sturmfeld .mm-sueden {
+  padding: .16em 1.3em; background: #80271b; color: #ffefca;
+  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
+}
+
+/* Rubriken auf Pergament. Die Linie reicht nur bis zum inneren Blattrand. */
+:is(.mm-verzeichnis, .mm-ziele, .mm-regeln, .mm-sturmbrief .mm-heer, .mm-wappenbrief) h3 {
+  display: flex; align-items: center; gap: .65rem;
+}
+:is(.mm-verzeichnis, .mm-ziele, .mm-regeln, .mm-sturmbrief .mm-heer, .mm-wappenbrief) h3::after {
+  content: ''; flex: 1; height: .16rem;
+  background: linear-gradient(90deg, #87442299, #97653128) left center / 100% 1px no-repeat;
+  border-left: .23rem solid #955628;
+}
+:is(.mm-brief, .mm-regeln, .mm-kartenplatz, .mm-handbuchseiten, .mm-merkblatt) { --fokus: #842e20; }
+
+/* Unterhalb von 40 rem bleibt zwischen Bildnis und Farbfeld sonst nur „Alle…“. */
+@container (max-width: 40rem) {
+  .mm-plaetze .mm-platz:not(.leer) { gap: .65rem; padding-inline: 1.3rem .8rem; }
+  .mm-plaetze .mm-platzbild .bildnis > svg { width: 4.35rem; }
+  .mm-platzleib .mm-blatt { grid-template-columns: 1.4rem minmax(0, 1fr) 1.4rem; }
+  .mm-platzleib .mm-blatt > b { font-size: 1rem; padding-inline: 0; }
+}
+@media (max-aspect-ratio: 7/4), (max-height: 820px) {
+  .mm-regeln { gap: .25rem; }
+  .mm-regeln .mm-zeile { min-height: 2rem; }
+  .mm-regeln h3 { margin-top: .375rem; }
+  .mm-regeln .mm-regelwort { padding-top: .5rem; min-height: 4.25rem; font-size: 1rem; }
+}

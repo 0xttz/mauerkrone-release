@@ -1,0 +1,19 @@
+{
+  "id": "20261230-162606-5d6a92d",
+  "version": "0.1.0",
+  "commit": "5d6a92d",
+  "zeit": "2026-12-30T16:26:06.829Z",
+  "stand": "2026-12-30T17:21:58+01:00",
+  "neu": [
+    "Erste freigegebene Vorabversion für macOS, Windows und direkt im Browser.",
+    "43 spielbare Missionen und Kapitel über Kampagne, Lehrstücke, Friedliche Jahre und Der Lange Weg.",
+    "10 eigene Burgherren, 5 Parteien, 34 Truppen- und Belagerungsgeräte sowie 110 Bauten und Ausbaustufen.",
+    "Deutlich höhere Bildraten in großen Belagerungen und offenen Feldschlachten ohne Einbußen bei Optik oder Tiefe.",
+    "Neue Sprachaufnahmen, verfeinerte Balance und erweiterte Karten bis 256×256 mit lebendigem Dorfwerk und Jahreszeiten."
+  ],
+  "paketUrl": "https://github.com/0xttz/mauerkrone-release/releases/download/v0.1.0-5d6a92d/spiel-20261230-162606-5d6a92d.tar.gz",
+  "sha256": "72807aebba389b3324370bd670f72ee2c53eea096e578e1126fb48d36848e70a",
+  "groesse": 336043484,
+  "macUrl": "https://github.com/0xttz/mauerkrone-release/releases/latest/download/Mauerkrone-macOS.dmg",
+  "winUrl": "https://github.com/0xttz/mauerkrone-release/releases/latest/download/Mauerkrone-Windows-x64-Setup.exe"
+}

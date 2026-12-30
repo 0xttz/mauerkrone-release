@@ -1,0 +1,28 @@
+/* Dorfbewohner: Name am Zeiger und die Zeilen zur Person auf der Tafel (js/ui/dorfklick.js, hud-dorfbewohner.js) */
+.zeigerzettel.name { padding: .125rem .5rem .1875rem; font-size: .875rem; font-weight: 600; background: rgba(236, 223, 196, .92); box-shadow: 0 .125rem .375rem rgba(8, 5, 3, .35); }
+.wn .person-art { margin: .125rem 0 .25rem; font-size: .9375rem; line-height: 1.22; font-style: italic; text-wrap: pretty; }
+.wm .person-druck { max-width: 15rem; }
+.wm .person-druck b { font-weight: 600; line-height: 1.2; white-space: normal; }
+.wm > .person-folgen { order: 9; align-self: flex-end; }
+
+/* Verfolgermodus: schmale Tafel rechts unten, das Pult tritt zurück (js/ui/hud-verfolgen.js) */
+.hud.folgt-frei > .unten { visibility: hidden; opacity: 0; pointer-events: none !important; } .hud > .unten { transition: opacity .16s; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vf { position: absolute !important; right: .5rem; bottom: .5rem; z-index: 4; width: 20rem; max-height: min(36rem, calc(100vh - var(--leiste) - 8rem)); display: flex; flex-direction: column; padding: .75rem .25rem .625rem .875rem !important; font-size: .9375rem; line-height: 1.24; }
+.hud.folgt:not(.folgt-frei) > .vf { bottom: calc(var(--pult) + 3.25rem); max-height: calc(100vh - var(--leiste) - var(--pult) - 8rem); }
+.buch-da > .vf { visibility: hidden; }
+.vf.neu { animation: vf-auf .24s ease-out; } @keyframes vf-auf { from { opacity: 0; transform: translateX(1rem); } }
+.vf p { margin: 0; text-wrap: pretty; } .vf .unterzeile { margin-bottom: .0625rem; font-size: .8125rem; }
+.vf-k { display: flex; align-items: flex-start; gap: .5625rem; padding-right: .5rem; } .vf-i { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; line-height: 0; border-radius: .1875rem; background: var(--mulde); box-shadow: inset 0 0 0 1px var(--linie); }
+.vf-w { flex: 1; min-width: 0; } .vf-n { font: 600 1.3125rem/1.06 var(--schrift-titel); text-wrap: balance; } .vf-n:focus { outline: none; } .vf-r { margin-top: .125rem !important; color: var(--text-leise); }
+.vf-ps { display: flex; margin: -.1875rem -.1875rem 0 0; } .vf-ps > button { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: .1875rem; opacity: .72; } .vf-ps > button:hover, .vf-ps > button:focus-visible { opacity: 1; background: var(--mulde); }
+.vf-in { min-height: 0; padding: .3125rem .625rem 0 0; display: grid; gap: .5rem; align-content: start; overscroll-behavior: contain; } .vf-a { font-style: italic; } .vf-a:empty { display: none; }
+.vf-j { display: grid; gap: .0625rem; padding: .3125rem .5rem .375rem .5625rem; background: rgba(120, 82, 34, .1); box-shadow: inset .1875rem 0 0 var(--zinnober); } .vf-j > b { font-size: 1.0625rem; line-height: 1.18; } .vf-j > span { color: var(--tinte-weich); }
+.vf-o { display: flex; flex-wrap: wrap; gap: .375rem .75rem; } .vf-oz { flex: 1 1 7.5rem; min-width: 0; } .vf-z { display: flex; align-items: center; gap: .3125rem; max-width: 100%; margin-left: -.1875rem; padding: .0625rem .375rem .125rem .1875rem; font-weight: 700; text-align: left; border-radius: .1875rem; } .vf-z:hover, .vf-z:focus-visible, .vf-v:hover, .vf-v:focus-visible { background: rgba(217, 164, 65, .32); }
+.vf-f { display: flex; flex-wrap: wrap; gap: 0 .25rem; margin-left: -.25rem !important; } .vf-v { padding: 0 .25rem .0625rem; font-weight: 700; border-radius: .1875rem; } .vf-v > span { margin-right: .25rem; font-weight: 400; color: var(--text-leise); } .vf-f > .leise { padding: 0 .25rem; }
+.vf-s { margin-left: .5rem; font-weight: 400; letter-spacing: 0; text-transform: none; } .vf-t { list-style: none; margin: 0; padding: 0; } .vf-t > li { display: flex; gap: .5rem; } .vf-t > li > span { flex: none; width: 3.125rem; color: var(--text-leise); font-variant-numeric: tabular-nums; text-align: right; }
+.vf.ende .vf-j { box-shadow: inset .1875rem 0 0 var(--tinte-weich); } .vf.ende .vf-o { padding-bottom: .25rem; }
+@media (prefers-reduced-motion: reduce) { .vf.neu { animation: none; } }
+/* Audienz und Sprechblase, die sonst rechts unten stehen, rücken neben die Tafel */
+.hud.folgt.aud-eng :is(.aud-n, .aud-k), .hud.folgt.aud-da:not(.buch-da, .aud-eng) > .blase { right: 21rem; }
+.meldungen > .wartet { display: none; }

@@ -1,0 +1,122 @@
+/* Landbrief. Der gedruckte Plan, sein Schriftspiegel und die Ranken ruhen.
+   Nur die Federspitze folgt den gemeldeten Ladeschritten. */
+.mm[data-seite="ladebild"] > .mm-wand { visibility: hidden; }
+.mm[data-seite="ladebild"] > .mm-wand::after { animation: none; }
+#vorhang.landbrief, .landbrief {
+  --halb: min(50vw,88.89vh);
+  --buch: 'Hoefler Text', 'Palatino Linotype', Palatino, Georgia, serif;
+  font: 400 min(1.7vw,3vh)/1.32 var(--buch);
+  color: #3a261c;
+  isolation: isolate;
+  overflow: hidden;
+  background: #e8d2a4 url('../assets/landbrief/papier.webp') center / cover no-repeat;
+  box-shadow: inset 0 0 2.5em .3em #57351558;
+}
+.landbrief::before, .landbrief::after {
+  content: ''; position: absolute; left: .94vw; top: 2.1vh; width: calc(var(--halb)*.35);
+  aspect-ratio: 426/345; background: url('../assets/landbrief/ranke.webp') center / contain no-repeat;
+  pointer-events: none; filter: sepia(.13) saturate(.85);
+}
+.landbrief::after { top: auto; bottom: 2.1vh; transform: scaleY(-1); }
+.lb-karte {
+  margin: 0; width: calc(1.083 * var(--halb)); aspect-ratio: 1;
+  position: absolute; left: calc(50% + .451 * var(--halb)); top: 50%;
+  transform: translate(-50%, -50%); container-type: inline-size;
+}
+.lb-gemarkung {
+  display: block; width: 100%; height: 100%; filter: saturate(.91) sepia(.12);
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 89%, transparent),
+              linear-gradient(180deg, transparent, black 7%, black 92%, transparent);
+  mask-composite: intersect;
+}
+.lb-ort {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  font: 540 3.75cqw/1 var(--schrift-titel); letter-spacing: .012em; color: #321b11;
+  text-shadow: -.06em 0 #f6e5c4, .06em 0 #f6e5c4, 0 -.06em #f6e5c4, 0 .06em #f6e5c4;
+}
+.lb-spur, .lb-reisender {
+  position: absolute; width: 1%; aspect-ratio: 1; margin: -.5% 0 0 -.5%;
+  background: #4c291655; border-radius: 50%;
+}
+.lb-spur:nth-child(3n) { transform: scale(.78); }
+.lb-spur.lb-da { background: #a2331a; }
+.lb-reisender { background: #88220e; transition: transform .42s ease-out; }
+.lb-reisender::after {
+  content: ''; position: absolute; bottom: -40%; left: 20%; width: 840%; aspect-ratio: 1/2;
+  background: url('../assets/landbrief/feder.svg') left bottom / contain no-repeat;
+  transform-origin: 5% 98%; animation: lb-ansetzen 2.4s ease-in-out infinite alternate;
+  filter: drop-shadow(.43cqw .65cqw .33cqw #35180951);
+}
+@keyframes lb-ansetzen {
+  0% { transform: rotate(-5deg); } 77% { transform: rotate(3deg); } 100% { transform: rotate(1deg); }
+}
+.lb-satz {
+  position: absolute; z-index: 1; width: calc(.74 * var(--halb));
+  left: calc(50% - .858 * var(--halb)); top: 50%; transform: translateY(-50%);
+  text-align: left; overflow-wrap: anywhere;
+}
+.lb-rubrik {
+  color: #862c1f; font: italic 1.04em/1.26 var(--buch); letter-spacing: .018em;
+  margin-bottom: .58em; text-wrap: balance;
+}
+.lb-satz h1 {
+  margin: 0; font: 600 2.8em/.98 var(--schrift-titel); letter-spacing: -.019em;
+  color: #28180e; text-wrap: balance; text-shadow: none;
+}
+.lb-satz h1::first-letter { color: #8e2c1b; }
+.lb-satz h1.lb-lang { font-size: 2.35em; }
+.lb-satz h1.lb-klein { font-size: 1.91em; }
+.lb-rebe { width: 99%; display: block; margin: .23em 0 .36em; filter: saturate(.77); }
+.lb-satz .lb-ziel { margin: 0; max-width: 22em; font: 1.03em/1.3 var(--buch); color: #362318; text-wrap: pretty; }
+.lb-personen { display: flex; gap: .63em; align-items: center; margin-top: 1.4em; font: italic .92em/1.04 var(--buch); color: #63311b; }
+.lb-bildnis {
+  flex: none; width: 2.42em; height: 2.85em; border-radius: 55% 55% 2% 2% /44% 44% 2% 2%;
+  object-fit: cover; box-shadow: 0 0 0 .05em #341e10, 0 0 0 .13em #bf8d48, 0 0 0 .16em #53331c;
+}
+.lb-schild { margin-left: auto; flex: none; width: 1.83em; height: 2.2em; filter: drop-shadow(.04em .03em .05em #20100044); }
+.lb-schild + .lb-schild { margin-left: -.3em; }
+.lb-schild svg { width: 100%; height: 100%; filter: sepia(.32) saturate(.83); }
+.lb-satz footer { margin: 1.7em 0 0; color: #862c1f; }
+.lb-stand, .lb-stand i { display: block; position: relative; height: max(.06em, 1px); }
+.lb-stand { background: #9e714233; }
+.lb-stand i { width: 0; background: #992918; }
+.lb-stand i::after {
+  content: ''; position: absolute; right: 0; top: 50%; width: .35em; aspect-ratio: 1;
+  transform: translate(50%, -50%) scaleX(1.4) rotate(45deg);
+  background: #9e381b; outline: .04em solid #a4824e; outline-offset: .06em;
+}
+.lb-zustand { display: flex; text-align: left; justify-content: space-between; gap: .7em; font: italic .86em/1.22 var(--buch); margin-top: .7em; }
+.lb-zustand .zahl { flex: none; font: 500 1em/1.1 var(--schrift); color: inherit; }
+#vorhang.landbrief .lb-zustand { font-size: 1.03em; }
+#vorhang.fehler .lb-rubrik { display: none; }
+#vorhang.fehler .lb-zustand { margin-bottom: .8em; }
+.lb-eng { font-size: .88em; }
+.lb-eng .lb-personen { margin-top: .95em; }
+.lb-eng footer { margin-top: 1.26em; }
+@media (max-aspect-ratio: 3/2) {
+  #vorhang.landbrief, .landbrief { font-size: 1.86vw; }
+  .landbrief::before, .landbrief::after { width: calc(var(--halb)*.48); }
+}
+@media (max-aspect-ratio: 6/5) {
+  #vorhang.landbrief, .landbrief { font-size: min(3.35vw, 2.1svh); }
+  .lb-satz { width: 74vw; left: 13vw; top: 75svh; text-align: center; }
+  .landbrief::before, .landbrief::after { width: 27vw; }
+  .lb-karte { width: min(98vw, 53svh); left: 50%; top: 26svh; }
+  .lb-rubrik { margin-bottom: .31em; }
+  .lb-satz h1, .lb-satz h1.lb-lang { font-size: 2.22em; }
+  .lb-rebe { width: 70%; height: 2.17em; object-fit: cover; margin: 0 auto; }
+  .lb-satz .lb-ziel { margin: 0 auto; max-width: 29em; }
+  .lb-personen { margin-top: .6em; justify-content: center; }
+  .lb-bildnis { width: 1.85em; height: 2.2em; }
+  .lb-schild { width: 1.43em; height: 1.72em; margin-left: 0; }
+  .lb-satz footer { margin: 1em auto 0; }
+}
+@media (max-aspect-ratio: 2/3) {
+  #vorhang.landbrief, .landbrief { font-size: min(3.75vw, 2.1svh); }
+  .lb-satz { top: 73svh; }
+  .landbrief::after { width: 24vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-reisender { transition: none; }
+  .lb-reisender::after { animation: none; }
+}

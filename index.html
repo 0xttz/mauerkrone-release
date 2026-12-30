@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Mauerkrone — Burgenbau, Schlacht &amp; Belagerung</title>
+<meta name="description" content="Mauerkrone ist ein eigenständiges Burgen-Echtzeitstrategiespiel: Wirtschaft, lebendiges Dorfwerk, offene Feldschlacht und Belagerung. Für macOS, Windows und direkt im Browser.">
+<link rel="icon" type="image/png" sizes="32x32" href="spiel/assets/favicon.png">
+<link rel="preload" href="spiel/fonts/GrenzeGotisch.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="spiel/fonts/AlegreyaSans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="kopf" aria-label="Navigation">
+  <a class="marke" href="#top" aria-label="Mauerkrone">
+    <img src="spiel/assets/favicon.png" alt="" width="28" height="28">
+    <span>Mauerkrone</span>
+  </a>
+  <nav class="nav">
+    <a href="#einblicke">Einblicke</a>
+    <a href="#umfang">Umfang</a>
+    <a href="#stand">Aktueller Stand</a>
+    <a class="nav-cta" href="spiel/">Im Browser spielen</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-titel">
+    <div class="hero-film" aria-hidden="true">
+      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="schau/burgdorf.jpg">
+        <source src="schau/burgdorf.mp4" type="video/mp4">
+      </video>
+      <div class="hero-schleier"></div>
+    </div>
+
+    <div class="rahmen hero-inhalt">
+      <p class="eyebrow"><span class="linie"></span>Spielbare Vorabversion · macOS, Windows &amp; Browser</p>
+      <h1 id="hero-titel" class="wortmarke">Mauerkrone</h1>
+      <p class="lead">
+        Burgbau, lebendiges Dorfwerk, offene Feldschlacht und Belagerung — von Grund auf eigenständig entworfen und gebaut.
+      </p>
+
+      <div class="lade-karten" id="downloads">
+        <a class="lade-karte haupt" id="btn-mac" href="https://github.com/0xttz/mauerkrone-release/releases/latest/download/Mauerkrone-macOS.dmg">
+          <div class="lade-kopf">
+            <span class="lade-os">macOS</span>
+            <span class="lade-badge">Empfohlen</span>
+          </div>
+          <strong>Mauerkrone für Mac laden</strong>
+          <small>Apple Silicon (M1–M4) · macOS 26+ · automatische Updates</small>
+        </a>
+
+        <a class="lade-karte" id="btn-win" href="https://github.com/0xttz/mauerkrone-release/releases/latest/download/Mauerkrone-Windows-x64-Setup.exe">
+          <div class="lade-kopf">
+            <span class="lade-os">Windows</span>
+            <span class="lade-badge neutral">x64</span>
+          </div>
+          <strong>Windows-Setup laden</strong>
+          <small>Windows 10 / 11 · DirectX 12 · automatische Updates</small>
+        </a>
+
+        <a class="lade-karte web" id="btn-web" href="spiel/">
+          <div class="lade-kopf">
+            <span class="lade-os">Browser</span>
+            <span class="lade-badge neutral">Ohne Installation</span>
+          </div>
+          <strong>Direkt im Web spielen</strong>
+          <small>Chrome, Edge oder Safari · WebGPU (WebGL2 als Rückfall)</small>
+        </a>
+      </div>
+
+      <p class="meta-stand" id="hero-stand">Stand wird geladen …</p>
+
+      <details class="mac-hinweis" id="mac-hinweis">
+        <summary>Hinweis zum allerersten Start auf macOS</summary>
+        <ol>
+          <li><strong>Mauerkrone-macOS.dmg</strong> öffnen und die App in <strong>Programme</strong> ziehen.</li>
+          <li>Weil die Vorabversion noch ohne kostenpflichtiges Apple-Developer-Zertifikat signiert ist, beim ersten Öffnen per <strong>Rechtsklick → Öffnen</strong> starten (oder in den <em>Systemeinstellungen → Datenschutz &amp; Sicherheit → Trotzdem öffnen</em>).</li>
+          <li>Danach startet Mauerkrone ganz normal und lädt künftige Updates selbstständig im Hintergrund.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="einblicke" aria-labelledby="einblicke-titel">
+    <div class="rahmen">
+      <div class="abschnitt-kopf">
+        <p class="eyebrow"><span class="linie"></span>Echte Spielaufnahmen</p>
+        <h2 id="einblicke-titel">Vom Dorfwerk bis zur Bresche</h2>
+        <p class="abschnitt-text">Vier direkte Mitschnitte aus dem laufenden Spiel — ohne Nachbearbeitung, genau so, wie es sich auf der Karte spielt.</p>
+      </div>
+
+      <div class="schau-gitter">
+        <div class="schau-reiter" role="tablist" aria-label="Szenenauswahl">
+          <button class="reiter-knopf aktiv" role="tab" aria-selected="true" data-szene="burgdorf" type="button">
+            <span class="reiter-nr">01</span>
+            <span>
+              <strong>Burg &amp; Dorfwerk</strong>
+              <small>Betriebe, Karren, Handwerk und Aufbau</small>
+            </span>
+          </button>
+          <button class="reiter-knopf" role="tab" aria-selected="false" data-szene="belagerung" type="button">
+            <span class="reiter-nr">02</span>
+            <span>
+              <strong>Belagerung &amp; Mauerbruch</strong>
+              <small>Bliden, Leitern, Torsturm und fallendes Mauerwerk</small>
+            </span>
+          </button>
+          <button class="reiter-knopf" role="tab" aria-selected="false" data-szene="feldschlacht" type="button">
+            <span class="reiter-nr">03</span>
+            <span>
+              <strong>Offene Feldschlacht</strong>
+              <small>Geschlossene Fähnlein, Banner, Flanken und Moral</small>
+            </span>
+          </button>
+          <button class="reiter-knopf" role="tab" aria-selected="false" data-szene="winterburg" type="button">
+            <span class="reiter-nr">04</span>
+            <span>
+              <strong>Jahreszeiten &amp; Stimmung</strong>
+              <small>Schnee, Frost, Nachtlicht und wechselndes Wetter</small>
+            </span>
+          </button>
+        </div>
+
+        <figure class="schau-buehne">
+          <video id="schau-video" autoplay muted loop playsinline preload="metadata" poster="schau/burgdorf.jpg">
+            <source src="schau/burgdorf.mp4" type="video/mp4">
+          </video>
+          <figcaption id="schau-caption">
+            <strong>Burg &amp; Dorfwerk</strong>
+            <span>Holzfäller, Bäcker, Schmiede, Ochsenkarren und Baustellen greifen sichtbar ineinander.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt dunkel" id="umfang" aria-labelledby="umfang-titel">
+    <div class="rahmen">
+      <div class="abschnitt-kopf">
+        <p class="eyebrow"><span class="linie"></span>Was heute schon spielbar ist</p>
+        <h2 id="umfang-titel">Kein Rohbau mehr</h2>
+      </div>
+
+      <div class="zahlen-reihe">
+        <article class="zahl-karte">
+          <span class="zahl">43</span>
+          <strong>Missionen &amp; Kapitel</strong>
+          <p>Kampagne, Lehrstücke, Friedliche Jahre und Der Lange Weg.</p>
+        </article>
+        <article class="zahl-karte">
+          <span class="zahl">10</span>
+          <strong>Eigene Burgherren</strong>
+          <p>Jeder mit eigener Hauptburg, eigenem Hof und eigener Spielweise.</p>
+        </article>
+        <article class="zahl-karte">
+          <span class="zahl">5</span>
+          <strong>Parteien</strong>
+          <p>Unterschiedliche Bauweisen, Trachten, Türme und Banner.</p>
+        </article>
+        <article class="zahl-karte">
+          <span class="zahl">34</span>
+          <strong>Truppen &amp; Geräte</strong>
+          <p>Vom Schützen bis zu Blide, Ramme, Leiter und Belagerungsturm.</p>
+        </article>
+        <article class="zahl-karte">
+          <span class="zahl">110</span>
+          <strong>Bauten &amp; Stufen</strong>
+          <p>Wirtschaft, Wehranlagen, Türme, Tore und Dorfleben.</p>
+        </article>
+        <article class="zahl-karte">
+          <span class="zahl">24</span>
+          <strong>Karten</strong>
+          <p>Täler, Pässe, Furten und freie Bauflächen mit Jahreszeiten.</p>
+        </article>
+      </div>
+
+      <div class="systeme-gitter">
+        <div>
+          <h3>So kommen Updates an</h3>
+          <p>Die Mac- und Windows-App prüfen beim Start und im Hintergrund auf freigegebene Fassungen. Neue Stände werden automatisch geladen, geprüft und erst übernommen, wenn sie sauber starten — notfalls geht es nahtlos mit der vorigen Fassung weiter.</p>
+        </div>
+        <div>
+          <h3>Voraussetzungen</h3>
+          <p><strong>macOS:</strong> Apple Silicon (M1–M4), macOS 26 oder neuer.<br>
+             <strong>Windows:</strong> Windows 10/11 (64-Bit) mit WebView2.<br>
+             <strong>Browser:</strong> Aktuelles Chrome, Edge oder Safari — auf älteren Grafikkarten springt automatisch WebGL 2 ein.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="stand" aria-labelledby="stand-titel">
+    <div class="rahmen stand-rahmen">
+      <div class="abschnitt-kopf">
+        <p class="eyebrow"><span class="linie"></span>Freigabekanal</p>
+        <h2 id="stand-titel">Aktuelle Fassung</h2>
+      </div>
+      <div class="stand-tafel" id="stand-tafel">
+        <div class="stand-kopf">
+          <div>
+            <strong id="stand-version">Fassung wird gelesen …</strong>
+            <span id="stand-datum"></span>
+          </div>
+          <span class="stand-groesse" id="stand-groesse"></span>
+        </div>
+        <ul class="stand-liste" id="stand-liste">
+          <li>Lade Änderungsverlauf …</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="rahmen fuss-innen">
+    <span>Mauerkrone · Eigenständiges Burgen-Echtzeitstrategiespiel</span>
+    <span class="fuss-links">
+      <a href="https://lennardkaye.me">lennardkaye.me</a>
+      <a href="spiel/">Web-Version starten</a>
+    </span>
+  </div>
+</footer>
+
+<script type="module" src="seite.js"></script>
+</body>
+</html>

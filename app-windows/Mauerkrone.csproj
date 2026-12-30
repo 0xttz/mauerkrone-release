@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Mauerkrone</AssemblyName>
+    <RootNamespace>Mauerkrone</RootNamespace>
+    <ApplicationIcon>Mauerkrone.ico</ApplicationIcon>
+    <PublishSingleFile>false</PublishSingleFile>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Version>0.1.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+    <Company>Mauerkrone</Company>
+    <Product>Mauerkrone</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="kanal.txt" CopyToOutputDirectory="PreserveNewest" Condition="Exists('kanal.txt')" />
+    <None Include="Mauerkrone.ico" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Mauerkrone.ico')" />
+  </ItemGroup>
+</Project>

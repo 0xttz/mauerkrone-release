@@ -1,0 +1,18 @@
+/* Die Kulisse gehört ausschließlich zum Wegweiser. Die Schrift und alle
+   Schilder liegen in ihrer eigenen Ebene und bleiben beim Wechsel stehen. */
+.mm-filme {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(160deg, #464441, #231c16 80%);
+}
+.mm-filme > :is(img, video) {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  /* Bei schmaleren Fenstern mehr Platz rechts neben dem Wegweiser lassen. */
+  object-position: 8% 50%;
+}
+.mm-filme > video { opacity: 0; }
+.mm-filme > video.da { opacity: 1; }
+@media (max-aspect-ratio: 6/5) {
+  .mm-filme > :is(img, video) { object-position: 38% 50%; }
+}
+/* Die hölzerne Rückwand wird erst für die erste Unterseite bemalt. */
+.mm-filme + .mm-wand { display: none; }

@@ -1,0 +1,36 @@
+/* Fechtboden, laufende Partie: Rang, Erfahrung und Kampfschulen im Auswahlfeld, Kaserne, Handbuch. Entwurf in docs/FECHTBODEN-OBERFLAECHE.md 7.2. Gemeinsames steht in fechtboden.css. */
+/* Solange der Fechtboden offen ist, ruht die Oberflaeche der Partie. Nichts wird umgebaut, danach steht alles wieder da */
+#ui:has(> .mm[data-seite='fechtboden']:not([hidden])) > .hud { visibility: hidden; }
+
+/* ---------- Ein Mann: Rangzeichen, Name, Erfahrung, Werte ---------- */
+.fb-hr { position: absolute; left: -.1875rem; bottom: -.1875rem; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; color: var(--gold-hell); background: rgba(20, 13, 8, .88); box-shadow: inset 0 0 0 .0625rem rgba(244, 210, 131, .55), 0 .0625rem .25rem rgba(5, 3, 1, .7); cursor: default; }
+.fb-hr.geht { cursor: pointer; } .fb-hr.geht:hover { color: #fff4df; background: var(--zinnober-dunkel); }
+.fb-xp { margin: -.0625rem 0 .3125rem; font-size: .8125rem; color: var(--text-leise); } .fb-raute { flex: none; width: .5rem; height: .5rem; margin: 0 .25rem; background: var(--gold); transform: rotate(45deg); box-shadow: 0 0 0 1px #20160b; }
+[data-art='truppen'] .wn:has(.fb-xp) h3 { line-height: 1; text-wrap: balance; } [data-art='truppen'] .wn:has(.fb-xp) > .leise { line-height: 1.15; }
+.wz.fb-wz { row-gap: 0; font-size: 1rem; line-height: 1.15; } .fb-rw { font-weight: 700; }
+[data-art='truppen'] .wm:has(.fb-ks, .fb-kz) { align-content: flex-start; flex-direction: column; flex-wrap: nowrap; gap: .375rem; } [data-art='truppen'] .wm:has(.fb-ks, .fb-kz) > * { flex: none; max-width: none; }
+
+/* ---------- Kampfschule: zwei Karten und der Weg auf den Fechtboden ---------- */
+.fb-ks { margin-top: auto; } .fb-kk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.75rem; gap: .3125rem; }
+.wk.fb-sk { height: 3.375rem; min-height: 0; padding: .1875rem .375rem .1875rem .25rem; gap: .4375rem; overflow: hidden; }
+.fb-skb { flex: none; width: 2.5rem; height: 2.875rem; overflow: hidden; color: var(--tinte); background: var(--pergament) var(--bild-pergament) 0 0 / 22.5rem auto; border-radius: .125rem; box-shadow: inset 0 0 0 1px rgba(90, 62, 26, .6), inset 0 0 .5rem rgba(140, 98, 44, .5); transition: filter var(--kurz); }
+.fb-skt { display: grid; gap: .1875rem; min-width: 0; } .fb-skt > b { white-space: nowrap; } .fb-skz { display: flex; align-items: center; gap: .3125rem; font-size: .8125rem; line-height: 1.1; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; } .fb-skz .posten { gap: .125rem; font-size: .875rem; }
+.fb-sk > .balken { position: absolute; left: 3.25rem; right: .375rem; bottom: .25rem; height: .25rem; } .fb-sk:has(> .balken:not([hidden])) > .fb-skt { padding-bottom: .375rem; }
+.fb-sk.an .fb-skz { color: var(--gold-hell); } .fb-sk.zu > .fb-skb { filter: grayscale(1) brightness(.62); } .fb-sk.zu .fb-skb > *, .fb-sk.zu > .fb-skb > .fb-tusche { opacity: .6; } .fb-sk.zu b { opacity: .62; } .fb-sk.zu .fb-skz { color: var(--text-leise); } .fb-sk.fehl > .fb-skb { filter: saturate(.5) brightness(.85); }
+.hud .fb-sk.frage, .hud .fb-sk.frage:hover { background: var(--zinnober); color: #fff4df; } .fb-sk.frage .fb-skz { font-weight: 700; }
+.knopf.bild.fb-zf { width: 2.75rem; height: 100%; min-height: 0; } .fb-zf .kz { position: absolute; right: .1875rem; bottom: .1875rem; min-width: 0; height: auto; padding: 0; font-size: .75rem; font-weight: 800; background: none; box-shadow: none; text-shadow: 0 0 .1875rem #000, 0 0 .125rem #000, 0 1px 0 #000; }
+
+/* ---------- Mehrere: Rang auf der Kachel, Zeile fuer gemischte Auswahl ---------- */
+.wg { position: relative; } .fb-wgr { position: absolute; right: .1875rem; top: .125rem; display: grid; color: var(--gold-hell); filter: drop-shadow(0 0 .125rem #140d08) drop-shadow(0 1px 0 #140d08); } .wg:has(.fb-wgr:not([hidden])) .wg-n { padding-right: 1rem; }
+.wm:has(.fb-ks) > .wgs { height: auto; } .wm:has(.fb-kz) > .wgs { height: auto; flex: 0 1 auto !important; min-height: 0; } .wm:has(.fb-kz) > .wgs.dicht { grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); grid-auto-rows: minmax(2.125rem, 2.875rem); } .wm:has(.fb-kz) > .dicht .wg { padding-block: .125rem; } .wm:has(.fb-kz) > .dicht .wg .bi .mk { width: 2rem !important; height: 2rem !important; }
+.fb-kz { display: flex; align-items: center; gap: .375rem; height: 2rem; margin-top: auto; } .fb-kz > .unterzeile { font-size: .8125rem; margin-right: auto; } .fb-kz > .knopf.klein { padding-inline: .5rem; gap: .375rem; } .fb-kz .posten { gap: .125rem; } .fb-kz .posten.fehlt { color: #ff9d85; } .fb-kz > .fb-zf { width: 2.5rem; height: 2rem; } .fb-kz > .fb-zf .bi { transform: scale(.85); }
+
+/* ---------- Kaserne, fremde Kaempfer ---------- */
+.fb-hof { flex: 1 1 100%; display: flex; align-items: center; gap: .75rem; height: 2rem; padding-left: .25rem; } .fb-hz { flex: 1; min-width: 0; display: flex; align-items: center; gap: .375rem; white-space: nowrap; } .fb-hz > .zahl { margin-left: .375rem; } .fb-hs { overflow: hidden; text-overflow: ellipsis; margin-left: .375rem; font-size: .875rem; }
+.fb-fs { flex: 1 1 100%; display: flex; align-items: baseline; gap: .5rem; } .fb-fs > .unterzeile { font-size: .8125rem; }
+
+/* ---------- Hinweisfenster ---------- */
+.hud-tip .hinweis-titel .fb-art { font-family: var(--schrift); align-self: center; } .hud-tip .fb-wirk { font-size: .9375rem; margin-top: .25rem; padding-top: .25rem; } .fb-ms { padding-top: .1875rem; border-top: 1px solid var(--linie); } .fb-ms b { color: var(--zinnober-dunkel); } .hud-tip p.zu > .bi { align-self: flex-start; margin-top: .125rem; } .fb-gl { font-weight: 700; }
+
+/* ---------- Handbuch ---------- */
+.mm-artikel .fb-hbk { margin: 0 0 .75rem; } .fb-hb { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: stretch; } .fb-hb .fb-karte { box-shadow: inset 0 0 0 1px rgba(124, 36, 21, .45), 0 .0625rem .25rem rgba(60, 36, 10, .2); } .fb-hb .fb-kkopf { grid-template-columns: 4rem minmax(0, 1fr); } .fb-hb .fb-bild { width: 4rem; height: 4.875rem; } .fb-hb .fb-kkopf p, .fb-hb .fb-wirk, .fb-hb .fb-meister { line-height: 1.25; } .mm-artikel .fb-hbl { margin-top: .5rem; font-size: 1rem; }

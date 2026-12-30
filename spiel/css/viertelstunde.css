@@ -1,0 +1,18 @@
+/* Mauerkrone – Die erste Viertelstunde: Rast, Lernzettel und Wegweiser im Gelände (js/ui/wegweiser.js) */
+
+/* ---------- Rast: Das Menü blendet die Oberfläche aus (.mm-rastet, css/menu.css). Zettel und Zugrahmen am Zeiger gehen mit, und beim Weiterspielen kommt alles weich zurück ---------- */
+:where(#ui) > .hud { transition: opacity .14s ease-out; }
+.mm-rastet > :is(.zeigerzettel, .zugrahmen) { visibility: hidden; }
+
+/* ---------- Lernzettel im Herrschaftsbuch (js/ui/hud-lehre.js): Dort steht ringsum Text, also Rahmen ohne Schein und Satz auf zwei Zeilen ---------- */
+.lehr-r.knapp { animation: none; box-shadow: 0 0 0 .1875rem var(--gold), 0 0 0 .25rem #2a1b07; } .lehr-w.schmal { max-width: 15rem; }
+
+/* ---------- Wegweiser: Pfeil am Bildrand, solange die gemeinte Stelle nicht zu sehen ist (js/ui/wegweiser.js) ---------- */
+.weiser { position: absolute; left: 0; top: 0; z-index: 2; padding: 0; will-change: transform; animation: weiser-da .22s ease-out; }
+.we-t { position: relative; display: flex; align-items: center; gap: .375rem; height: 2.125rem; padding: 0 .75rem .125rem .5rem; font-weight: 700; font-size: 1.0625rem; line-height: 1; white-space: nowrap; color: #20160b; background: var(--gold-hell); border-radius: .1875rem; box-shadow: 0 0 0 1px #2a1b07, 0 .25rem .75rem rgba(8, 5, 3, .55); }
+.weiser:hover .we-t { background: #ffe7a8; } .weiser:active .we-t { background: var(--gold); } .weiser:focus-visible { outline: 0; } .weiser:focus-visible .we-t { outline: .125rem solid var(--fokus); outline-offset: .125rem; }
+.we-b { display: grid; place-items: center; } .we-b:empty { display: none; } .we-b:empty + span { padding-left: .25rem; }
+.we-s { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; } .we-s svg { position: absolute; left: -.875rem; top: -.875rem; width: 1.75rem; height: 1.75rem; overflow: visible; filter: drop-shadow(0 .125rem .1875rem rgba(8, 5, 3, .6)); animation: weiser-ruf .9s ease-in-out infinite alternate; } .we-s path { fill: var(--gold-hell); stroke: #2a1b07; stroke-width: 2.2; stroke-linejoin: round; } .weiser:hover path { fill: #ffe7a8; }
+@keyframes weiser-da { from { opacity: 0; } } @keyframes weiser-ruf { to { transform: translateX(.25rem); } }
+/* dieselbe Stelle als Punkt auf der Minikarte */
+.we-k { position: absolute; width: .625rem; height: .625rem; margin: -.3125rem 0 0 -.3125rem; border-radius: 50%; background: var(--gold-hell); box-shadow: 0 0 0 1px #2a1b07, 0 0 .5rem .125rem rgba(244, 210, 131, .8); animation: weiser-punkt 1.1s ease-in-out infinite alternate; } @keyframes weiser-punkt { to { transform: scale(.7); } }

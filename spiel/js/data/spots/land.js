@@ -1,0 +1,25 @@
+// Arbeitsplaetze Paket A (Rohstoffe und Nahrung): [x, z, Blickrichtung, Bewegung, Hoehe?] relativ zur Gebaeudemitte bei Drehung 0.
+const N = Math.PI, S = 0, E = Math.PI / 2, W = -Math.PI / 2; // Blick nach -z, +z, +x, -x
+export const SPOTS = {
+  stock: { door: [0, 2.3], work: [], idle: [[0.6, 1.7, S, 'idle']] },
+  woodcutter: { door: [-0.3, 1.7], work: [[-0.04, 0.9, E, 'saw'], [-0.56, 1.0, W, 'chop']], idle: [[-0.3, 0.5, S, 'idle']] },
+  forester: { door: [0.1, 1.7], work: [[0.22, 1.02, E, 'dig'], [0.33, 0.2, E, 'pour']], idle: [[-0.3, 0.7, S, 'idle']] },
+  oxpost: { door: [-0.1, 1.3], work: [[0.12, 0.84, N, 'sweep']], idle: [[-0.5, 0.78, S, 'idle']] },
+  hunter: { door: [-0.2, 1.7], work: [[-0.06, 0.74, E, 'knead']], idle: [[-0.62, 0.72, S, 'idle']] },
+  fisher: { door: [0.1, 1.7], work: [[0.3, 0.92, E, 'knead'], [0.08, 1.2, W, 'pluck']], idle: [[0.16, 0.4, S, 'idle']] },
+  quarry: { door: [0, 2.7], work: [[-0.98, -0.34, W, 'pick'], [-0.3, -1.0, N, 'pick'], [0.58, 1.02, 2.4, 'hammer'], [0.92, -0.42, E, 'pick'], [0.58, 0.5, E, 'hammer'], [-0.62, -0.74, -2.4, 'pick']], idle: [[0.1, 1.45, W, 'idle'], [-0.35, 1.35, E, 'idle'], [0.15, 0.95, -0.5, 'idle']], pile: [-1.62, 1.72] },
+  ironmine: { door: [0, 2.3], work: [[-0.4, 0.96, N, 'pick'], [0.62, 1.22, N, 'stir'], [0.1, 0.94, N, 'pick'], [-0.02, 1.6, W, 'hammer'], [0.56, 1.66, E, 'dig']], idle: [[0.34, 1.66, -0.3, 'idle'], [-0.45, 2.1, E, 'idle'], [0.55, 2.32, -1.9, 'idle']], pile: [1.34, 1.62] },
+  pitchery: { door: [0, 2.3], work: [[0.98, -0.56, E, 'dig', 0.12], [-0.74, 0.12, W, 'stir'], [0.84, 1.36, E, 'pour']], idle: [[0.1, 1.2, S, 'idle']] },
+  market: { door: [0, 2.7], work: [[-0.43, -1.3, N, 'griff'], [0.43, -1.3, N, 'griff'], [-1.2, -0.62, E, 'talk'], [1.2, -0.62, W, 'talk'], [-1.0, 1.36, -2.6, 'talk']], idle: [[0.2, 0.9, S, 'idle'], [-0.6, 0.2, -1, 'idle']] },
+  granary: { door: [-1.42, 2.3], work: [], idle: [[-1.42, 1.86, S, 'idle', 0.12]] },
+  bakery: { door: [0, 2.3], work: [[-0.6, 0.92, W, 'knead'], [1.06, 0.3, N, 'stir'], [0.9, 1.22, E, 'pluck']], idle: [[0.22, 0.14, S, 'idle']] },
+  brewery: { door: [0, 2.3], work: [[0.46, 0.1, E, 'stir', 0.12], [0.7, 1.4, E, 'pour'], [-0.62, 0.5, W, 'dig']], idle: [[0.02, 0.02, S, 'idle']] },
+  mill: { door: [0, 2.3], work: [[-0.56, 1.66, W, 'pour'], [0.98, 1.4, E, 'hammer'], [0.45, 1.66, S, 'sweep']], idle: [[-0.60, 1.42, S, 'idle'], [0.12, 1.65, S, 'idle']] },
+  inn: { door: [-0.36, 2.3], work: [[0.2, 0.14, E, 'pour'], [-0.75, 0.82, W, 'pour'], [0.18, 1.1, E, 'talk']], idle: [[-0.1, 0.5, S, 'idle'], [-1.56, 0.95, S, 'sit']] },
+  orchard: { door: [-1, 4], work: [[-1.42, 0.8, E, 'pluck'], [-2.3, 0.42, -2.4, 'stir'], [-2.2, 2.0, W, 'pour']], idle: [[-1.02, 3.35, S, 'idle']], field: [-0.35, -3.4, 3.4, 3.4] },
+  cabbage: { door: [0, 3], work: [[-0.18, -0.86, W, 'pour'], [0.98, -0.78, N, 'pluck']], idle: [[-0.9, -0.58, S, 'idle']], field: [-2.3, -0.2, 2.3, 2.26] },
+  wheat: { door: [-2, 4.5], work: [[-1.95, -0.7, N, 'sweep'], [-1.9, 2.1, W, 'pluck']], idle: [[-1.66, 3.1, S, 'idle'], [-1.46, 0.6, S, 'idle']], field: [-1.3, -3.8, 4.3, 3.8] },
+  hopyard: { door: [-1.5, 4], work: [[-1.84, 1.58, N, 'knead'], [-2.06, 2.36, W, 'pluck']], idle: [[-1.12, 2.9, S, 'idle']], field: [-0.8, -3.3, 3.8, 3.3] },
+  dairy: { door: [0.5, 4], work: [[0.95, -1.1, N, 'stir'], [2.42, -1.48, N, 'pluck']], idle: [[0.1, -0.62, S, 'idle'], [1.7, -0.7, S, 'idle']], herd: [-3.0, 0.3, 2.8, 2.2] },
+  piggery: { door: [0.5, 3], work: [[0.94, 0.02, N, 'pour']], idle: [[2.3, -0.02, S, 'idle']], herd: [-2.3, 0.2, 2.1, 1.4] },
+};

@@ -1,0 +1,75 @@
+name: Windows-Installer bauen
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release-Tag (z. B. v0.1.20261230)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - name: Repository holen
+        uses: actions/checkout@v4
+
+      - name: .NET 8 einrichten
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Inno Setup installieren
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          } else {
+            Write-Host "Inno Setup 6 ist bereits installiert."
+          }
+
+      - name: Spielpaket vom Release laden
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event.inputs.tag }}" -ne "") { "${{ github.event.inputs.tag }}" } else { "${{ github.event.release.tag_name }}" }
+          Write-Host "Baue Windows-Setup fuer Release $tag"
+          "RELEASE_TAG=$tag" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $pub = Join-Path $env:RUNNER_TEMP "mk-publish"
+          $spiel = Join-Path $pub "spiel"
+          if (Test-Path $pub) { Remove-Item -Recurse -Force $pub }
+          New-Item -ItemType Directory -Force -Path $spiel | Out-Null
+          $assets = gh release view $tag --json assets --jq '.assets[].name'
+          $tar = $assets | Where-Object { $_ -like 'spiel-*.tar.gz' } | Select-Object -First 1
+          if (-not $tar) { throw "Kein spiel-*.tar.gz Asset im Release $tag gefunden." }
+          gh release download $tag --pattern $tar --dir $env:RUNNER_TEMP --clobber
+          tar -xzf "$env:RUNNER_TEMP\$tar" -C $spiel
+          $f = Get-Content (Join-Path $spiel "fassung.json") -Raw | ConvertFrom-Json
+          $ver = if ($f.version) { $f.version } else { "0.1.0" }
+          "APP_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "PUBLISH_DIR=$pub" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Mauerkrone fuer Windows x64 bauen
+        working-directory: app-windows
+        shell: pwsh
+        run: |
+          dotnet publish Mauerkrone.csproj -c Release -r win-x64 --self-contained true -o "$env:PUBLISH_DIR" /p:InformationalVersion=$env:APP_VERSION
+
+      - name: Inno Setup Installer erstellen
+        working-directory: app-windows
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$env:APP_VERSION" "/DPublishDir=$env:PUBLISH_DIR" installer.iss
+
+      - name: Windows-Setup zum Release hochladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release upload $env:RELEASE_TAG app-windows/dist/Mauerkrone-Windows-x64-Setup.exe --clobber
