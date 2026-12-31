@@ -49,7 +49,8 @@ jobs:
           $tar = $assets | Where-Object { $_ -like 'spiel-*.tar.gz' } | Select-Object -First 1
           if (-not $tar) { throw "Kein spiel-*.tar.gz Asset im Release $tag gefunden." }
           gh release download $tag --pattern $tar --dir $env:RUNNER_TEMP --clobber
-          tar -xzf "$env:RUNNER_TEMP\$tar" -C $spiel
+          tar --exclude="._*" -xzf "$env:RUNNER_TEMP\$tar" -C $spiel
+          Get-ChildItem -LiteralPath $spiel -Force -Recurse | Where-Object { $_.Name -like '._*' } | ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue }
           $f = Get-Content (Join-Path $spiel "fassung.json") -Raw | ConvertFrom-Json
           $ver = if ($f.version) { $f.version } else { "0.1.0" }
           "APP_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Append
